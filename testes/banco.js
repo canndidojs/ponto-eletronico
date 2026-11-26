@@ -31,6 +31,12 @@ export async function baterPonto(db, cpf, { id = randomUUID(), dhDispositivo = n
   return r.rows[0];
 }
 
+export async function chamar(db, funcao, ...args) {
+  const ph = args.map((_, i) => `$${i + 1}`).join(', ');
+  const r = await db.query(`select * from ${funcao}(${ph})`, args);
+  return r.rows;
+}
+
 export async function verificarCadeia(db, estabelecimentoId) {
   const r = await db.query('select * from verificar_cadeia($1)', [estabelecimentoId]);
   return r.rows[0];
