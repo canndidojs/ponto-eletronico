@@ -1,6 +1,6 @@
 # Ponto Eletrônico
 
-Registro de jornada pelo celular para pequenas empresas, feito como projeto de estudo de desenvolvimento e de RH/DP.
+Registro de jornada pelo celular para pequenas empresas.
 
 O funcionário abre um site no próprio celular e toca em **Entrada** ou **Saída**. A hora vem sempre do servidor, cada marcação recebe um número sequencial (NSR) e um hash encadeado ao da anterior, e nada pode ser editado ou apagado. Correções ficam registradas à parte, com motivo.
 
