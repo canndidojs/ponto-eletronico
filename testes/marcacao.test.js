@@ -1,7 +1,7 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash, randomUUID } from 'node:crypto';
-import { bancoNovo, criarEstabelecimento, criarFuncionario, baterPonto, verificarCadeia } from './banco.js';
+import { randomUUID } from 'node:crypto';
+import { bancoNovo, criarEstabelecimento, criarFuncionario, baterPonto, verificarCadeia, hashEsperado } from './banco.js';
 
 const CPF_A = '11144477735';
 const CPF_B = '52998224725';
@@ -15,12 +15,6 @@ beforeEach(async () => {
   await criarFuncionario(db, est, CPF_A, 'Ana');
   await criarFuncionario(db, est, CPF_B, 'Bruno');
 });
-
-function hashEsperado(m) {
-  const iso = new Date(m.dh_marcacao).toISOString().replace(/\.\d{3}Z$/, 'Z');
-  const texto = [m.nsr, m.cpf, iso, m.online ? '1' : '0', m.hash_anterior].join('|');
-  return createHash('sha256').update(texto, 'utf8').digest('hex');
-}
 
 test('primeira marcação recebe NSR 1 e encadeia no hash zero', async () => {
   const m = await baterPonto(db, CPF_A);

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Painel do ponto · Artuga</title>
+<link rel="icon" href="/img/icone.png" type="image/png">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/admin/admin.css">
+<script src="/js/tema.js"></script>
+<script src="/config.js"></script>
+<script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-sair" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-hoje" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></symbol>
+  <symbol id="i-chave" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-cel" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-copia" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-carta" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
+</svg>
+
+<button class="tema-solto" type="button" data-tema aria-label="Trocar tema"><svg class="i"><use href="#i-lua"/></svg></button>
+
+<main id="carregando" class="tela-login" aria-busy="true">
+  <p class="apoio">Carregando…</p>
+</main>
+
+<!-- 1. E-mail e senha -->
+<main id="v-login" class="tela-login" hidden>
+  <div class="pilha">
+    <form class="card cartao-login" id="f-login" novalidate>
+      <div class="cabeca-login">
+        <img class="marca-img so-claro" src="/img/logo.png" alt="Artuga Terraplenagem" width="560" height="149">
+        <img class="marca-img so-escuro" src="/img/logo-escuro.png" alt="Artuga Terraplenagem" width="560" height="152">
+        <h1>Painel do ponto</h1>
+      </div>
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="username" required maxlength="200" autocapitalize="none" spellcheck="false">
+      </div>
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" required maxlength="200">
+      </div>
+      <p class="erro" id="e-login" role="alert" hidden></p>
+      <button class="btn p grande" type="submit">Entrar</button>
+    </form>
+    <p class="rodape-login"><svg class="i"><use href="#i-escudo"/></svg>Entrada com senha e código do autenticador</p>
+  </div>
+</main>
+
+<!-- 1b. Criar a senha (chegou pelo convite) -->
+<main id="v-senha" class="tela-login" hidden>
+  <div class="pilha">
+    <form class="card cartao-login" id="f-senha" novalidate>
+      <div class="cabeca-login">
+        <img class="marca-img so-claro" src="/img/logo.png" alt="Artuga Terraplenagem" width="560" height="149">
+        <img class="marca-img so-escuro" src="/img/logo-escuro.png" alt="Artuga Terraplenagem" width="560" height="152">
+        <h1>Crie sua senha</h1>
+      </div>
+      <p class="apoio">Você foi convidado para o painel do ponto. Use pelo menos 12 caracteres, com letra maiúscula, minúscula, número e símbolo.</p>
+      <div class="campo">
+        <label for="senha-nova">Senha nova</label>
+        <input id="senha-nova" type="password" autocomplete="new-password" required minlength="12" maxlength="200">
+      </div>
+      <div class="campo">
+        <label for="senha-repete">Repita a senha</label>
+        <input id="senha-repete" type="password" autocomplete="new-password" required minlength="12" maxlength="200">
+      </div>
+      <p class="erro" id="e-senha" role="alert" hidden></p>
+      <button class="btn p grande" type="submit">Salvar senha</button>
+    </form>
+  </div>
+</main>
+
+<!-- 2. Código do autenticador -->
+<main id="v-codigo" class="tela-login" hidden>
+  <div class="pilha">
+    <form class="card cartao-login" id="f-codigo" novalidate>
+      <div class="titulo"><svg class="i"><use href="#i-escudo"/></svg><h1>Código do autenticador</h1></div>
+      <p class="apoio">Abra o aplicativo autenticador no celular e digite o código de 6 números do Ponto Artuga.</p>
+      <div class="campo">
+        <label for="codigo">Código</label>
+        <input id="codigo" class="codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+      </div>
+      <p class="erro" id="e-codigo" role="alert" hidden></p>
+      <button class="btn p grande" type="submit">Confirmar</button>
+      <button class="btn link" type="button" data-sair>Entrar com outra conta</button>
+    </form>
+  </div>
+</main>
+
+<!-- 3. Cadastrar o autenticador (primeiro acesso) -->
+<main id="v-cadastro" class="tela-login" hidden>
+  <div class="pilha">
+    <form class="card cartao-login largo" id="f-cadastro" novalidate>
+      <div class="titulo"><svg class="i"><use href="#i-escudo"/></svg><h1>Cadastre o autenticador</h1></div>
+      <p class="apoio">O painel só abre com senha e código do celular. Faça isto uma vez:</p>
+      <ol class="passos">
+        <li>Instale um autenticador no celular (Google Authenticator, Microsoft Authenticator ou Bitwarden).</li>
+        <li>No aplicativo, toque em adicionar e aponte a câmera para o código abaixo.</li>
+        <li>Digite o código de 6 números que aparecer.</li>
+      </ol>
+      <div class="qr">
+        <img id="qr" alt="QR code para cadastrar o autenticador" width="180" height="180">
+        <div>
+          <small>Sem câmera? Digite esta chave no aplicativo:</small>
+          <code id="segredo" class="segredo"></code>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="codigo-novo">Código</label>
+        <input id="codigo-novo" class="codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+      </div>
+      <p class="erro" id="e-cadastro" role="alert" hidden></p>
+      <button class="btn p grande" type="submit">Confirmar e entrar</button>
+      <button class="btn link" type="button" data-sair>Cancelar</button>
+    </form>
+  </div>
+</main>
+
+<!-- 4. Painel -->
+<div id="v-painel" class="shell" hidden>
+  <aside class="side">
+    <a class="logo" href="#hoje" aria-label="Artuga Terraplenagem, início do painel">
+      <img class="so-claro" src="/img/logo.png" alt="" width="560" height="149">
+      <img class="so-escuro" src="/img/logo-escuro.png" alt="" width="560" height="152">
+    </a>
+    <nav class="menu" aria-label="Seções do painel">
+      <a href="#hoje" data-v="hoje"><svg class="i"><use href="#i-hoje"/></svg>Hoje</a>
+      <div class="grupo">Cadastro</div>
+      <a href="#funcionarios" data-v="funcionarios"><svg class="i"><use href="#i-pessoas"/></svg>Funcionários</a>
+      <a href="#administradores" data-v="administradores"><svg class="i"><use href="#i-chave"/></svg>Administradores</a>
+    </nav>
+    <div class="pe">
+      <b id="nome-admin"></b><span class="papel">Administrador</span>
+      <div class="pe-botoes">
+        <button class="botao-side" type="button" data-tema><svg class="i"><use href="#i-lua"/></svg><span data-tema-texto>Tema</span></button>
+        <button class="botao-side" type="button" data-sair><svg class="i"><use href="#i-sair"/></svg><span>Sair</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- HOJE -->
+    <section class="vista" id="v-hoje" hidden>
+      <div class="crumb" id="hoje-data"></div>
+      <div class="head"><h1>Hoje</h1></div>
+      <div class="card hero">
+        <div class="principal"><b id="hoje-marcaram">—</b><span id="hoje-de"></span></div>
+        <div class="barra" aria-hidden="true"><i id="hoje-barra"></i></div>
+        <p class="apoio" id="hoje-apoio"></p>
+      </div>
+      <p class="nota"><svg class="i"><use href="#i-escudo"/></svg>A tabela do dia e o espelho entram na próxima etapa.</p>
+    </section>
+
+    <!-- FUNCIONÁRIOS -->
+    <section class="vista" id="v-funcionarios" hidden>
+      <div class="crumb">Cadastro</div>
+      <div class="head">
+        <h1>Funcionários</h1><span class="sp"></span>
+        <button class="btn p" type="button" id="b-novo-func"><svg class="i"><use href="#i-mais"/></svg>Novo funcionário</button>
+      </div>
+
+      <div class="card codigo-ativacao" id="codigo-card" hidden>
+        <svg class="i grande-i"><use href="#i-cel"/></svg>
+        <div class="txt">
+          <b id="codigo-para"></b>
+          <span id="codigo-validade"></span>
+        </div>
+        <output class="c" id="codigo-valor" aria-live="polite"></output>
+        <button class="btn" type="button" id="b-copiar"><svg class="i"><use href="#i-copia"/></svg><span>Copiar</span></button>
+        <button class="btn icone" type="button" id="b-fechar-codigo" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+
+      <div class="barra-lista">
+        <div class="abas" role="tablist" aria-label="Filtro de funcionários">
+          <button type="button" role="tab" data-filtro="ativos" aria-selected="true">Ativos<em id="n-ativos">0</em></button>
+          <button type="button" role="tab" data-filtro="sem-aparelho" aria-selected="false">Sem aparelho<em id="n-sem-aparelho">0</em></button>
+          <button type="button" role="tab" data-filtro="desligados" aria-selected="false">Desligados<em id="n-desligados">0</em></button>
+        </div>
+        <label class="busca"><svg class="i"><use href="#i-busca"/></svg><input id="busca" type="search" placeholder="Nome ou CPF" aria-label="Buscar funcionário" autocomplete="off"></label>
+      </div>
+
+      <div class="card twrap">
+        <table>
+          <thead><tr><th>Nome</th><th>CPF</th><th>Sem sinal</th><th>Aparelho</th><th>Última marcação</th><th class="r"><span class="sr">Ações</span></th></tr></thead>
+          <tbody id="lista-func"></tbody>
+        </table>
+        <p class="vazio-lista" id="func-vazio" hidden></p>
+      </div>
+      <p class="erro" id="e-func" role="alert" hidden></p>
+    </section>
+
+    <!-- ADMINISTRADORES -->
+    <section class="vista" id="v-administradores" hidden>
+      <div class="crumb">Cadastro</div>
+      <div class="head">
+        <h1>Administradores</h1><span class="sp"></span>
+        <button class="btn p" type="button" id="b-convidar"><svg class="i"><use href="#i-carta"/></svg>Convidar administrador</button>
+      </div>
+      <div class="card twrap">
+        <table>
+          <thead><tr><th>Nome</th><th>E-mail</th><th>Autenticador</th><th>Desde</th><th class="r"><span class="sr">Ações</span></th></tr></thead>
+          <tbody id="lista-adm"></tbody>
+        </table>
+      </div>
+      <p class="erro" id="e-adm" role="alert" hidden></p>
+
+      <div class="sub-head">
+        <h2>Registro do painel</h2>
+        <span class="apoio">Quem fez o quê. Ninguém altera nem apaga, nem pelo banco.</span>
+      </div>
+      <div class="card">
+        <ol class="registro" id="registro"></ol>
+        <p class="vazio-lista" id="registro-vazio" hidden>Nada registrado ainda.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Janelas -->
+<dialog class="jan" id="d-novo" aria-labelledby="d-novo-t">
+  <form id="f-novo" novalidate>
+    <header><h3 id="d-novo-t">Novo funcionário</h3><p>O CPF não muda depois. O nome pode ser corrigido.</p></header>
+    <div class="corpo">
+      <div class="campo"><label for="novo-nome">Nome completo</label><input id="novo-nome" maxlength="120" autocomplete="off" required></div>
+      <div class="campo"><label for="novo-cpf">CPF</label><input id="novo-cpf" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="000.000.000-00" required></div>
+      <label class="opcao"><input type="checkbox" id="novo-sem-sinal"><span><b>Pode marcar sem sinal</b><small>Motorista e obra. Quem fica no pátio não precisa.</small></span></label>
+      <label class="opcao"><input type="checkbox" id="novo-codigo" checked><span><b>Gerar código de ativação agora</b><small>Vale 1 hora, para ativar o celular dele.</small></span></label>
+      <p class="erro" id="e-novo" role="alert" hidden></p>
+      <div class="ja-existe" id="novo-existe" role="alert" hidden>
+        <p id="novo-existe-txt"></p>
+        <button class="btn mini" type="button" id="b-novo-reativar">Reativar</button>
+      </div>
+    </div>
+    <footer><span class="sp"></span><button class="btn" type="button" data-fechar>Cancelar</button><button class="btn p" type="submit">Cadastrar</button></footer>
+  </form>
+</dialog>
+
+<dialog class="jan" id="d-ficha" aria-labelledby="d-ficha-t">
+  <form id="f-ficha" novalidate>
+    <header><h3 id="d-ficha-t"></h3><p id="ficha-cpf" class="cod"></p></header>
+    <div class="corpo">
+      <div class="campo"><label for="ficha-nome">Nome</label><input id="ficha-nome" maxlength="120" autocomplete="off"></div>
+      <label class="opcao"><input type="checkbox" id="ficha-sem-sinal"><span><b>Pode marcar sem sinal</b><small>Sem liberação, a marcação sem sinal entra igual, mas com alerta.</small></span></label>
+      <div class="linha-ficha">
+        <div><small>Aparelho</small><span id="ficha-aparelho"></span></div>
+        <span class="botoes">
+          <button class="btn" type="button" id="b-ficha-codigo">Gerar código</button>
+          <button class="btn perigo" type="button" id="b-ficha-revogar">Revogar aparelho</button>
+        </span>
+      </div>
+      <p class="erro" id="e-ficha" role="alert" hidden></p>
+    </div>
+    <footer>
+      <button class="btn perigo" type="button" id="b-ficha-desligar"></button>
+      <span class="sp"></span>
+      <button class="btn" type="button" data-fechar>Fechar</button>
+      <button class="btn p" type="submit">Salvar</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog class="jan" id="d-convite" aria-labelledby="d-convite-t">
+  <form id="f-convite" novalidate>
+    <header><h3 id="d-convite-t">Convidar administrador</h3><p>Chega um e-mail com o link para criar a senha. No primeiro acesso, a pessoa cadastra o autenticador.</p></header>
+    <div class="corpo">
+      <div class="campo"><label for="conv-nome">Nome</label><input id="conv-nome" maxlength="120" autocomplete="off" required></div>
+      <div class="campo"><label for="conv-email">E-mail</label><input id="conv-email" type="email" maxlength="200" autocomplete="off" autocapitalize="none" spellcheck="false" required></div>
+      <p class="erro" id="e-convite" role="alert" hidden></p>
+    </div>
+    <footer><span class="sp"></span><button class="btn" type="button" data-fechar>Cancelar</button><button class="btn p" type="submit">Mandar convite</button></footer>
+  </form>
+</dialog>
+
+<dialog class="jan estreita" id="d-confirma" aria-labelledby="d-confirma-t">
+  <form method="dialog">
+    <header><h3 id="d-confirma-t"></h3><p id="d-confirma-p"></p></header>
+    <footer><span class="sp"></span><button class="btn" value="nao">Cancelar</button><button class="btn p perigo-cheio" value="sim" id="d-confirma-sim"></button></footer>
+  </form>
+</dialog>
+
+<div class="aviso-flutuante" id="toast" role="status" hidden></div>
+
+</body>
+</html>

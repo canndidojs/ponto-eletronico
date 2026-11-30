@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponto (painel)</title>
+<link rel="stylesheet" href="tokens.css">
+<script src="tema.js"></script>
+<style>
+  .shell { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+  .side { background: var(--side); color: var(--side-ink); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px; }
+  .side .logo { color: #fff; font-weight: 700; padding: 4px 11px 14px; border-bottom: 1px solid var(--side-line); margin-bottom: 8px; display: flex; align-items: center; gap: 9px; }
+  .side .logo i { width: 22px; height: 22px; border-radius: 6px; background: var(--brand); display: grid; place-items: center; color: #14301f; font-style: normal; }
+  .side .logo small { display: block; font-weight: 400; color: var(--side-mut); font-size: 12px; }
+  .side a { display: flex; align-items: center; gap: 10px; padding: 8px 11px; border-radius: 8px; color: var(--side-ink); text-decoration: none; position: relative; }
+  .side a:hover { background: var(--side-on); }
+  .side a.on { background: var(--side-on); color: #fff; font-weight: 600; }
+  .side a.on::before { content: ""; position: absolute; left: -10px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--brand); }
+  .side a .n { margin-left: auto; font-size: 11px; font-weight: 600; border-radius: 9px; padding: 1px 7px; background: #5a4313; color: #ffd88a; }
+  .side .grupo { margin: 14px 11px 4px; font-size: 12px; color: var(--side-mut); }
+  .side .pe { margin-top: auto; padding: 12px 11px 2px; border-top: 1px solid var(--side-line); font-size: 12.5px; color: var(--side-mut); }
+  .side .tema { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 10px; height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--side-line); background: none; color: var(--side-ink); font-size: 13px; }
+  .side .tema:hover { background: var(--side-on); }
+  .side .pe b { color: var(--side-ink); font-weight: 500; display: block; }
+
+  .main { min-width: 0; padding: 20px 28px 40px; }
+  .crumb { font-size: 12.5px; color: var(--muted); }
+  .head { display: flex; align-items: center; gap: 10px; margin: 4px 0 16px; flex-wrap: wrap; }
+  .head h1 { margin: 0; font-size: 23px; font-weight: 600; letter-spacing: -.01em; }
+  .sp { flex: 1; }
+  .sel { height: 34px; border: 1px solid var(--campo-borda); border-radius: 8px; background: var(--campo); padding: 0 10px; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  .twrap { overflow: auto; border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: bottom; white-space: nowrap; }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--line2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tbody tr:hover { background: var(--hover); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.r, th.r { text-align: right; }
+  td .mut { color: var(--muted); }
+  .h { font-family: var(--f-relogio); font-size: 14.5px; }
+  .vazio { color: var(--apagado); }
+  .pe-card { display: flex; align-items: baseline; gap: 18px; padding: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .pe-card b.total { font-family: var(--f-relogio); font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 600; color: var(--ink); }
+
+  /* Resumo herói: um bloco, nunca fileira de cartões */
+  .hero { display: flex; align-items: center; gap: 28px; padding: 16px 20px; margin-bottom: 16px; flex-wrap: wrap; }
+  .hero .principal b { font-family: var(--f-relogio); font-variant-numeric: tabular-nums; font-size: 27px; font-weight: 600; letter-spacing: -.01em; }
+  .hero .principal span { font-size: 15px; color: var(--muted); margin-left: 6px; }
+  .hero .barra { flex: 1; min-width: 160px; max-width: 320px; height: 8px; border-radius: 999px; background: var(--line2); overflow: hidden; }
+  .hero .barra i { display: block; height: 100%; width: 82%; background: var(--accent); border-radius: inherit; }
+  .hero .outros { display: flex; gap: 0; }
+  .hero .outros div { padding: 0 18px; border-left: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  .hero .outros b { display: block; font-size: 16px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .abas { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 12px; align-items: center; }
+  .abas button { border: 0; background: none; padding: 10px 14px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; font-weight: 500; }
+  .abas button.on { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .abas em { font-style: normal; font-size: 11.5px; background: var(--line2); color: var(--muted); border-radius: 9px; padding: 0 7px; margin-left: 6px; font-weight: 600; }
+  .abas button.on em { background: var(--acc-soft); color: var(--accent); }
+
+  /* Espelho */
+  .func { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .func b { font-size: 15px; }
+  .func small { color: var(--muted); display: block; }
+  tr.domingo td { color: var(--apagado); background: color-mix(in srgb, var(--bg) 45%, transparent); }
+  tr.aberto td { background: var(--acc-soft); }
+  .marc { display: inline-flex; align-items: center; gap: 6px; padding: 2px 6px; margin: -2px -6px; border-radius: 6px; border: 0; background: none; font-family: var(--f-relogio); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+  .marc:hover { background: var(--hover); box-shadow: 0 0 0 1px var(--line); }
+  .marc sup { font-family: var(--f-base); font-size: 10.5px; color: var(--muted); }
+  .marc.inc { color: var(--b-fechada); }
+  .add { border: 1px dashed var(--campo-borda-forte); background: none; color: var(--accent); border-radius: 6px; height: 24px; padding: 0 8px; font-size: 12.5px; font-weight: 600; }
+  .motivo { font-size: 12.5px; color: var(--muted); max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+  .detalhe td { background: var(--bg); padding: 14px 16px 16px; white-space: normal; }
+  .detalhe .grade { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
+  .hist { display: grid; gap: 0; font-size: 13px; }
+  .hist div { display: grid; grid-template-columns: 112px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line2); }
+  .hist div:last-child { border: 0; }
+  .hist time { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .hist h4 { margin: 0 0 4px; font-size: 12.5px; font-weight: 600; color: var(--lapis); }
+
+  /* Janelinha de tratamento */
+  .veu { position: fixed; inset: 0; background: rgba(12, 18, 14, .38); display: grid; place-items: center; padding: 20px; z-index: 5; }
+  .jan { width: min(460px, 100%); background: var(--card); border-radius: 12px; box-shadow: var(--pop); animation: jan 200ms var(--ease) both; }
+  @keyframes jan { from { opacity: 0; transform: scale(.97); } }
+  .jan header { padding: 16px 20px 0; }
+  .jan h3 { margin: 0; font-size: 17px; font-weight: 600; }
+  .jan header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .jan .corpo { padding: 14px 20px 4px; display: grid; gap: 12px; }
+  .jan footer { display: flex; align-items: center; gap: 8px; padding: 14px 20px 16px; border-top: 1px solid var(--line2); margin-top: 12px; }
+  .jan .autor { font-size: 12.5px; color: var(--muted); }
+  .jan .canhoto { padding: 14px 16px 12px; }
+  .jan .canhoto .nsr b, .jan .canhoto .hora { font-size: 21px; }
+  .contador { font-size: 12px; color: var(--muted); text-align: right; }
+
+  /* Funcionários */
+  .codigo { display: flex; align-items: center; gap: 14px; padding: 14px 16px; margin-bottom: 16px; border-style: dashed; }
+  .codigo .c { font-family: var(--f-cod); font-size: 22px; letter-spacing: .14em; font-weight: 600; }
+
+  .chave { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--lapis); cursor: pointer; }
+  .chave input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+  /* Exportar */
+  .exp { display: grid; grid-template-columns: minmax(0, 560px) 340px; gap: 20px; align-items: start; }
+  .exp .ficha { padding: 16px 20px; display: grid; gap: 14px; }
+  .exp .linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .opcao { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+  .opcao:has(input:checked) { border-color: var(--accent); background: var(--acc-soft); }
+  .opcao input { accent-color: var(--accent); margin-top: 3px; }
+  .opcao b { display: block; font-size: 14px; }
+  .opcao small { color: var(--muted); font-size: 12.5px; }
+  .exp .pe { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line2); }
+
+  /* Login */
+  .login { min-height: 100vh; display: grid; place-items: center; background: var(--bg); padding: 20px; }
+  .login .card { width: min(380px, 100%); padding: 28px 28px 24px; display: grid; gap: 14px; }
+  .login h1 { margin: 0 0 2px; font-size: 21px; }
+  .login p { margin: 0; color: var(--muted); font-size: 13px; }
+  .otp { display: flex; gap: 8px; }
+  .otp input { width: 44px; height: 48px; text-align: center; font-family: var(--f-relogio); font-size: 20px; border-radius: 8px; border: 1px solid var(--campo-borda); background: var(--campo); }
+
+  :root { --mapa-terra: #e6ebe5; --mapa-quadra: #d9e0d8; --mapa-verde: #d5e8cf; --mapa-rua: #fff; --mapa-faixa: #c9d1ca; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mapa-terra: #1d241f; --mapa-quadra: #263029; --mapa-verde: #1f3324; --mapa-rua: #343f37; --mapa-faixa: #49554c; } }
+  :root[data-theme="dark"] { --mapa-terra: #1d241f; --mapa-quadra: #263029; --mapa-verde: #1f3324; --mapa-rua: #343f37; --mapa-faixa: #49554c; }
+  /* Locais */
+  .locais { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
+  .fila { display: grid; }
+  .fila button { display: grid; gap: 2px; text-align: left; border: 0; border-bottom: 1px solid var(--line2); background: none; padding: 12px 16px; }
+  .fila button:last-child { border-bottom: 0; border-radius: 0 0 12px 12px; }
+  .fila button:hover { background: var(--hover); }
+  .fila button.on { background: var(--acc-soft); box-shadow: inset 3px 0 0 var(--accent); }
+  .fila b { font-size: 14px; }
+  .fila small { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .fila .cab-fila { padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 12.5px; font-weight: 600; color: var(--lapis); }
+  .mapa-g { position: relative; height: 300px; border-radius: 12px 12px 0 0; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .mapa-g svg.base { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mapa-g .raio { position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; border: 2px dashed var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .mapa-g .p { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--card), 0 1px 4px rgba(0,0,0,.3); }
+  .mapa-g .esc { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: var(--lapis); background: var(--card); padding: 2px 8px; border-radius: 6px; box-shadow: var(--shadow); }
+  .salvar { padding: 16px 20px; display: grid; gap: 14px; }
+  .salvar .linha { display: grid; grid-template-columns: 1fr 140px; gap: 12px; }
+  .salvar .pe { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line2); }
+  .salvar .pe p { margin: 0; font-size: 12.5px; color: var(--muted); text-wrap: pretty; }
+  .novo-local svg.i { width: 14px; height: 14px; }
+  a.novo-local { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); text-decoration: none; font-weight: 500; }
+  a.novo-local:hover { text-decoration: underline; }
+
+
+  /* Responsivo: notebook pequeno, tablet e celular */
+  @media (max-width: 1100px) {
+    .locais, .exp, .detalhe .grade { grid-template-columns: 1fr; }
+    .locais > div:first-child { grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+  @media (max-width: 860px) {
+    .shell { grid-template-columns: 1fr; }
+    .side { position: sticky; top: 0; z-index: 4; flex-direction: row; align-items: center; gap: 2px; padding: 8px 10px; overflow-x: auto; scrollbar-width: none; }
+    .side::-webkit-scrollbar { display: none; }
+    .side .logo { border: 0; margin: 0 6px 0 0; padding: 4px 6px; flex: none; }
+    .side .logo small { display: none; }
+    .side a { flex: none; white-space: nowrap; padding: 8px 10px; }
+    .side a.on::before { left: 10px; right: 10px; top: auto; bottom: -8px; width: auto; height: 3px; border-radius: 3px 3px 0 0; }
+    .side .grupo, .side a[href="funcionario.html"], .side a[href="index.html"], .side a[data-v="login"] { display: none; }
+    .side .pe { margin: 0 0 0 auto; padding: 0; border: 0; flex: none; }
+    .side .pe b { display: none; }
+    .side .pe { font-size: 0; }
+    .side .tema { margin: 0; width: auto; font-size: 13px; }
+    .main { padding: 16px 16px 32px; }
+  }
+  @media (max-width: 600px) {
+    .locais > div:first-child { grid-template-columns: 1fr; }
+    .hero { gap: 14px; padding: 14px 16px; }
+    .hero .barra { max-width: none; flex-basis: 100%; order: 2; }
+    .hero .outros { order: 3; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 0; }
+    .hero .outros div { padding: 0; border: 0; }
+    .mapa-g { height: 220px; }
+    .salvar { padding: 14px 16px; }
+    .salvar .linha, .exp .linha { grid-template-columns: 1fr; }
+    .salvar .pe, .exp .pe { flex-wrap: wrap; }
+    .salvar .pe p { flex-basis: 100%; }
+    .codigo { flex-wrap: wrap; }
+    .side .tema span { display: none; }
+  }
+  .vista[hidden] { display: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-hoje" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-espelho" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></symbol>
+  <symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 4v11m-4-4l4 4 4-4"/><path d="M5 19h14"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-copia" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-pino" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <!-- Base desenhada do mapa (só wireframe; no app vem do OpenStreetMap) -->
+  <symbol id="mapa-base" viewBox="0 0 350 150">
+    <rect width="350" height="150" fill="var(--mapa-terra)"/>
+    <path d="M0 112 C60 96 120 118 190 100 S300 70 350 78 V150 H0z" fill="var(--mapa-verde)"/>
+    <rect x="132" y="38" width="96" height="58" rx="3" fill="var(--mapa-quadra)"/>
+    <rect x="22" y="18" width="70" height="40" rx="3" fill="var(--mapa-quadra)"/>
+    <rect x="258" y="20" width="70" height="34" rx="3" fill="var(--mapa-quadra)"/>
+    <path d="M-10 70 H360" stroke="var(--mapa-rua)" stroke-width="11"/>
+    <path d="M112 -10 V160" stroke="var(--mapa-rua)" stroke-width="8"/>
+    <path d="M244 -10 C238 50 250 100 238 160" stroke="var(--mapa-rua)" stroke-width="8" fill="none"/>
+    <path d="M-10 70 H360" stroke="var(--mapa-faixa)" stroke-width="1" stroke-dasharray="6 6"/>
+  </symbol>
+  <symbol id="i-cel" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></symbol>
+</svg>
+
+<div class="shell" id="painel">
+  <aside class="side">
+    <div class="logo"><i>✓</i><div>Ponto<small>Artuga Terraplenagem</small></div></div>
+    <a href="#hoje" data-v="hoje"><svg class="i"><use href="#i-hoje"/></svg>Hoje<span class="n">2</span></a>
+    <a href="#espelho" data-v="espelho"><svg class="i"><use href="#i-espelho"/></svg>Espelho</a>
+    <a href="#funcionarios" data-v="funcionarios"><svg class="i"><use href="#i-pessoas"/></svg>Funcionários</a>
+    <a href="#locais" data-v="locais"><svg class="i"><use href="#i-pino"/></svg>Locais<span class="n">1</span></a>
+    <a href="#exportar" data-v="exportar"><svg class="i"><use href="#i-export"/></svg>Exportar</a>
+    <div class="grupo">Wireframes</div>
+    <a href="#login" data-v="login">Entrada do administrador</a>
+    <a href="funcionario.html">Telas do celular</a>
+    <a href="index.html">Design system</a>
+    <div class="pe"><b>Fabricio</b>Administrador<button class="tema" id="tema"><svg class="i"><use href="#i-sol"/></svg><span>Tema</span></button></div>
+  </aside>
+
+  <main class="main">
+
+    <!-- HOJE -->
+    <section class="vista" id="v-hoje">
+      <div class="crumb">Sexta, 27 de novembro de 2026</div>
+      <div class="head"><h1>Hoje</h1><span class="sp"></span><select class="sel"><option>Pátio</option></select></div>
+      <div class="card hero">
+        <div class="principal"><b>9 de 11</b><span>marcaram entrada</span></div>
+        <div class="barra" aria-hidden="true"><i></i></div>
+        <div class="outros">
+          <div><b>2</b>sem marcação</div>
+          <div><b>0</b>já saíram</div>
+          <div><b>1</b>aparelho novo</div>
+          <div><b>1</b>local novo</div>
+        </div>
+      </div>
+      <div class="card twrap">
+        <table>
+          <thead><tr><th>Funcionário</th><th>Entrada</th><th>Saída</th><th>NSR</th><th>Local</th><th>Situação</th><th class="r"></th></tr></thead>
+          <tbody>
+            <tr><td>Marcos Pereira Lima</td><td class="vazio">—</td><td class="vazio">—</td><td class="vazio">—</td><td class="vazio">—</td><td><span class="selo enviada">sem marcação</span></td><td class="r"><button class="btn" style="height:28px;font-size:13px" data-trat>Incluir marcação</button></td></tr>
+            <tr><td>Rafael Souza Neto</td><td class="vazio">—</td><td class="vazio">—</td><td class="vazio">—</td><td class="vazio">—</td><td><span class="selo enviada">sem marcação</span></td><td class="r"><button class="btn" style="height:28px;font-size:13px" data-trat>Incluir marcação</button></td></tr>
+            <tr><td>João Batista da Silva</td><td class="h">06:52</td><td class="vazio">—</td><td><span class="cod">1041</span></td><td>Pátio Artuga</td><td><span class="selo paga">registrada</span></td><td class="r"></td></tr>
+            <tr><td>Carlos Eduardo Ramos</td><td class="h">06:47</td><td class="vazio">—</td><td><span class="cod">1039</span></td><td>Pátio Artuga</td><td><span class="selo alerta">aparelho novo</span></td><td class="r"><button class="btn" style="height:28px;font-size:13px">Ver aparelho</button></td></tr>
+            <tr><td>Antônio Ferreira</td><td class="h">07:18</td><td class="vazio">—</td><td><span class="cod">1042</span></td><td><a class="novo-local" href="#locais"><svg class="i"><use href="#i-pino"/></svg>não cadastrado</a></td><td><span class="selo paga">registrada</span></td><td class="r"></td></tr>
+            <tr><td>Luiz Henrique Costa</td><td class="h">06:41</td><td class="vazio">—</td><td><span class="cod">1037</span></td><td>Pátio Artuga</td><td><span class="selo paga">registrada</span></td><td class="r"></td></tr>
+          </tbody>
+        </table>
+        <div class="pe-card"><span>6 de 11</span></div>
+      </div>
+    </section>
+
+    <!-- ESPELHO -->
+    <section class="vista" id="v-espelho" hidden>
+      <div class="crumb"><span style="color:var(--accent)">Espelho</span> › João Batista da Silva</div>
+      <div class="head">
+        <h1>Espelho de ponto</h1><span class="sp"></span>
+        <select class="sel"><option>João Batista da Silva</option></select>
+        <select class="sel"><option>Ciclo 26/10 a 25/11/2026</option></select>
+        <button class="btn" data-trat><svg class="i" style="width:15px;height:15px"><use href="#i-mais"/></svg>Incluir marcação</button>
+        <button class="btn p">Imprimir espelho</button>
+      </div>
+      <div class="abas"><button class="on">Todos os dias<em>31</em></button><button>Com pendência<em>1</em></button><button>Com tratamento<em>2</em></button></div>
+      <div class="card twrap">
+        <table>
+          <thead><tr><th>Dia</th><th>Entrada</th><th>Saída</th><th class="r">Horas</th><th>Situação</th><th>Motivo</th><th class="r"></th></tr></thead>
+          <tbody>
+            <tr><td>qua 25/11</td><td><button class="marc">06:55<sup>1031</sup></button></td><td><button class="marc">17:02<sup>1036</sup></button></td><td class="r h">10:07</td><td><span class="selo paga">ok</span></td><td></td><td class="r"></td></tr>
+            <tr><td>ter 24/11</td><td><button class="marc">06:49<sup>1022</sup></button></td><td><button class="add" data-trat>+ incluir saída</button></td><td class="r vazio">—</td><td><span class="selo enviada">falta saída</span></td><td></td><td class="r"></td></tr>
+            <tr class="aberto"><td>seg 23/11</td><td><button class="marc">07:00<sup>1013</sup></button></td><td><button class="marc inc">17:10<sup>incl.</sup></button></td><td class="r h">10:10</td><td><span class="selo fechada">incluída</span></td><td class="motivo">Celular sem bateria, confirmado com o encarregado</td><td class="r"><button class="btn" style="height:28px;font-size:13px">Fechar</button></td></tr>
+            <tr class="detalhe"><td colspan="7">
+              <div class="grade">
+                <div class="canhoto">
+                  <div class="topo"><div class="nsr">NSR<b>1013</b></div><div class="hora">07:00:41<small>23/11/2026 · entrada</small></div></div>
+                  <div class="hash">9f3c2a71e04b8d5c1a6f93e27bd0c4485e21a9f0c37d6b1882e4f05ad91c3b76</div>
+                </div>
+                <div class="hist">
+                  <h4>Histórico do dia</h4>
+                  <div><time>23/11 07:00:41</time><span>Marcação NSR 1013 pelo celular</span></div>
+                  <div><time>24/11 08:12</time><span><b>Inclusão</b> de 17:10 por Fabricio: Celular sem bateria, confirmado com o encarregado <button class="btn perigo" style="height:24px;font-size:12px;margin-left:6px" data-anular>Anular</button></span></div>
+                </div>
+              </div>
+            </td></tr>
+            <tr class="domingo"><td>dom 22/11</td><td>—</td><td>—</td><td class="r">—</td><td></td><td></td><td></td></tr>
+            <tr><td>sáb 21/11</td><td><button class="marc">07:02<sup>1001</sup></button></td><td><button class="marc">11:58<sup>1007</sup></button></td><td class="r h">04:56</td><td><span class="selo paga">ok</span></td><td></td><td class="r"></td></tr>
+            <tr><td>sex 20/11</td><td><button class="marc">06:51<sup>0989</sup></button></td><td><button class="marc">17:05<sup>0995</sup></button></td><td class="r h">10:14</td><td><span class="selo paga">ok</span></td><td></td><td class="r"></td></tr>
+            <tr><td>qui 19/11</td><td><button class="marc">06:50<sup>0975</sup></button><br><button class="marc riscada">06:51<sup>0976</sup></button></td><td><button class="marc">17:00<sup>0983</sup></button></td><td class="r h">10:10</td><td><span class="selo aberta">desconsiderada</span></td><td class="motivo">Marcou duas vezes seguidas</td><td class="r"></td></tr>
+          </tbody>
+        </table>
+        <div class="pe-card"><span>22 dias trabalhados, 1 pendência</span><span class="sp"></span><span>Total do ciclo</span><b class="total">176:40</b></div>
+      </div>
+    </section>
+
+    <!-- FUNCIONÁRIOS -->
+    <section class="vista" id="v-funcionarios" hidden>
+      <div class="crumb">Cadastro</div>
+      <div class="head"><h1>Funcionários</h1><span class="sp"></span><button class="btn p"><svg class="i" style="width:15px;height:15px"><use href="#i-mais"/></svg>Novo funcionário</button></div>
+      <div class="card codigo">
+        <svg class="i"><use href="#i-cel"/></svg>
+        <div><b>Código para Marcos Pereira Lima</b><div style="color:var(--muted);font-size:12.5px">Vale até 28/11 às 18:00.</div></div>
+        <span class="sp"></span><span class="c">K7Q-4M2</span>
+        <button class="btn"><svg class="i" style="width:15px;height:15px"><use href="#i-copia"/></svg>Copiar</button>
+      </div>
+      <div class="abas"><button class="on">Ativos<em>11</em></button><button>Sem aparelho<em>1</em></button><button>Desligados<em>3</em></button></div>
+      <div class="card twrap">
+        <table>
+          <thead><tr><th>Nome</th><th>CPF</th><th>Local</th><th>Sem sinal</th><th>Aparelho</th><th>Última marcação</th><th class="r"></th></tr></thead>
+          <tbody>
+            <tr><td>Marcos Pereira Lima</td><td class="cod">987.654.321-00</td><td>Pátio</td><td><label class="chave"><input type="checkbox"> não</label></td><td><span class="selo enviada">aguardando ativação</span></td><td class="vazio">—</td><td class="r"><button class="btn" style="height:28px;font-size:13px">Gerar novo código</button></td></tr>
+            <tr><td>Carlos Eduardo Ramos</td><td class="cod">111.222.333-96</td><td>Pátio</td><td><label class="chave"><input type="checkbox" checked> liberado</label></td><td><span class="selo alerta">trocou hoje</span> <span class="mut">Android, 27/11 06:40</span></td><td class="h">hoje 06:47</td><td class="r"><button class="btn perigo" style="height:28px;font-size:13px">Revogar aparelho</button></td></tr>
+            <tr><td>João Batista da Silva</td><td class="cod">123.456.789-09</td><td>Pátio</td><td><label class="chave"><input type="checkbox"> não</label></td><td><span class="mut">iPhone, desde 03/11</span></td><td class="h">hoje 06:52</td><td class="r"><button class="btn" style="height:28px;font-size:13px">Revogar aparelho</button></td></tr>
+            <tr><td>Antônio Ferreira</td><td class="cod">222.333.444-05</td><td>Obra Itapema</td><td><label class="chave"><input type="checkbox" checked> liberado</label></td><td><span class="mut">Android, desde 03/11</span></td><td class="h">hoje 06:45</td><td class="r"><button class="btn" style="height:28px;font-size:13px">Revogar aparelho</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- LOCAIS -->
+    <section class="vista" id="v-locais" hidden>
+      <div class="crumb">Cadastro</div>
+      <div class="head"><h1>Locais</h1></div>
+      <div class="locais">
+        <div style="display:grid;gap:16px">
+          <div class="card fila">
+            <div class="cab-fila">Sem local (1)</div>
+            <button class="on"><b>Perto da SC-412, Itajaí</b><small>Antônio Ferreira, hoje 07:18</small><small class="cod">−26,9471, −48,7102</small></button>
+          </div>
+          <div class="card fila">
+            <div class="cab-fila">Cadastrados (2)</div>
+            <button><b>Pátio Artuga</b><small>raio 150 m</small></button>
+            <button><b>Obra Itapema</b><small>raio 300 m</small></button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="mapa-g">
+            <svg class="base" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#mapa-base"/></svg>
+            <i class="raio"></i>
+            <i class="p" style="left:50%;top:50%"></i>
+            <span class="esc">raio 200 m</span>
+          </div>
+          <div class="salvar">
+            <div>
+              <b style="font-size:15px">Salvar como local</b>
+              <div style="font-size:12.5px;color:var(--muted)">Antônio Ferreira marcou aqui hoje às 07:18 (NSR 1042).</div>
+            </div>
+            <div class="linha">
+              <div class="campo"><label for="nl">Nome do local</label><input id="nl" placeholder="Ex.: Obra Loteamento Cordeiros"></div>
+              <div class="campo"><label for="rl">Raio</label><select id="rl"><option>100 m</option><option selected>200 m</option><option>300 m</option><option>500 m</option></select></div>
+            </div>
+            <div class="pe">
+              <p>As marcações feitas aqui passam a aparecer com este nome.</p>
+              <span class="sp"></span>
+              <button class="btn">Ignorar</button>
+              <button class="btn p">Salvar local</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPORTAR -->
+    <section class="vista" id="v-exportar" hidden>
+      <div class="crumb">Folha</div>
+      <div class="head"><h1>Exportar marcações</h1></div>
+      <div class="exp">
+        <div class="card ficha">
+          <div class="linha">
+            <div class="campo"><label>De</label><input type="date" value="2026-10-26"></div>
+            <div class="campo"><label>Até</label><input type="date" value="2026-11-25"></div>
+          </div>
+          <label class="opcao"><input type="radio" name="f" checked><span><b>Arquivo para o ERP (JSON)</b><small>Importar em Folha ponto › Importar ponto.</small></span></label>
+          <label class="opcao"><input type="radio" name="f"><span><b>AFD (Portaria 671)</b><small>Para conferência.</small></span></label>
+          <div class="pe">
+            <span style="font-size:13px;color:var(--muted)">11 funcionários, 468 marcações</span>
+            <span class="sp"></span><button class="btn p"><svg class="i" style="width:15px;height:15px"><use href="#i-export"/></svg>Gerar arquivo</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12.5px;color:var(--lapis);font-weight:500;margin:0 0 4px 2px">O arquivo termina em</div>
+          <div class="canhoto">
+            <div class="topo"><div class="nsr">último NSR<b>1036</b></div><div class="hora">17:02:09<small>25/11/2026</small></div></div>
+            <div class="hash">d91c3b7682e4f05ac37d6b185e21a9f07bd0c4481a6f93e2e04b8d5c9f3c2a71</div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- LOGIN -->
+<div class="login" id="v-login" hidden>
+  <form class="card" onsubmit="return false">
+    <div><h1>Painel do ponto</h1></div>
+    <div class="campo"><label for="em">E-mail</label><input id="em" type="email" value="escritorio@exemplo.com.br"></div>
+    <div class="campo"><label for="se">Senha</label><input id="se" type="password" value="••••••••••"></div>
+    <div class="campo"><label>Código do autenticador</label>
+      <div class="otp"><input value="4" maxlength="1"><input value="8" maxlength="1"><input value="1" maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"></div>
+    </div>
+    <button class="btn p" style="height:40px">Entrar</button>
+    <a href="#hoje" style="font-size:12.5px;color:var(--accent);text-align:center">voltar ao wireframe do painel</a>
+  </form>
+</div>
+
+<!-- Janelinha: incluir marcação -->
+<div class="veu" id="dlgInc" hidden>
+  <div class="jan" role="dialog" aria-labelledby="tInc">
+    <header><h3 id="tInc">Incluir marcação</h3></header>
+    <div class="corpo">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <div class="campo"><label>Funcionário</label><input value="João Batista" readonly></div>
+        <div class="campo"><label>Dia</label><input type="date" value="2026-11-24"></div>
+        <div class="campo"><label>Hora</label><input type="time" value="17:05"></div>
+      </div>
+      <div class="campo"><label for="mot">Motivo</label><textarea id="mot">Esqueceu de marcar a saída; confirmado</textarea><div class="contador">39 caracteres</div></div>
+    </div>
+    <footer><span class="autor">Autor: Fabricio</span><span class="sp"></span><button class="btn" data-fecha>Cancelar</button><button class="btn p" data-fecha>Incluir marcação</button></footer>
+  </div>
+</div>
+
+<!-- Janelinha: anular tratamento -->
+<div class="veu" id="dlgAnu" hidden>
+  <div class="jan" role="dialog" aria-labelledby="tAnu">
+    <header><h3 id="tAnu">Anular inclusão</h3></header>
+    <div class="corpo">
+      <div class="canhoto">
+        <div class="topo"><div class="nsr">inclusão<b>17:10</b></div><div class="hora" style="font-size:15px;font-weight:500">23/11/2026<small>por Fabricio em 24/11</small></div></div>
+        <div style="font-size:13px;color:var(--muted);margin-top:8px">Celular sem bateria, confirmado com o encarregado</div>
+      </div>
+      <div class="campo"><label for="mot2">Por que anular?</label><textarea id="mot2" placeholder="Ex.: hora errada, o certo é 17:40"></textarea><div class="contador">mínimo 5 caracteres</div></div>
+    </div>
+    <footer><span class="autor">Autor: Fabricio</span><span class="sp"></span><button class="btn" data-fecha>Cancelar</button><button class="btn p" disabled>Anular inclusão</button></footer>
+  </div>
+</div>
+
+<script>
+  // Só para o wireframe: troca de vista pelo hash, janelinhas e tema.
+  const vistas = ['hoje', 'espelho', 'funcionarios', 'locais', 'exportar'];
+  function mostra() {
+    const v = location.hash.slice(1) || 'hoje';
+    document.getElementById('painel').hidden = v === 'login';
+    document.getElementById('v-login').hidden = v !== 'login';
+    vistas.forEach(n => document.getElementById('v-' + n).hidden = n !== v);
+    document.querySelectorAll('.side a[data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  }
+  addEventListener('hashchange', mostra); mostra();
+  document.querySelectorAll('[data-trat]').forEach(b => b.onclick = () => document.getElementById('dlgInc').hidden = false);
+  document.querySelectorAll('[data-anular]').forEach(b => b.onclick = () => document.getElementById('dlgAnu').hidden = false);
+  document.querySelectorAll('[data-fecha]').forEach(b => b.onclick = () => b.closest('.veu').hidden = true);
+  document.querySelectorAll('.veu').forEach(v => v.onclick = e => { if (e.target === v) v.hidden = true; });
+  addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.veu').forEach(v => v.hidden = true); });
+</script>
+</body>
+</html>

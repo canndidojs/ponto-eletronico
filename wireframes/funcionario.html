@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponto (celular)</title>
+<link rel="stylesheet" href="tokens.css">
+<script src="tema.js"></script>
+<style>
+  body { font-size: 16px; }
+  .pagina { padding: 24px 28px 56px; }
+  .pagina > header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  .pagina > header h1 { margin: 0; font-size: 23px; font-weight: 600; letter-spacing: -.01em; }
+  .pagina > header p { margin: 0; color: var(--muted); font-size: 14px; }
+  .pagina > header .sp { flex: 1; }
+  .galeria { display: flex; flex-wrap: wrap; gap: 32px 28px; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; color: var(--muted); margin: 0 0 8px 4px; }
+  figcaption b { color: var(--ink); font-weight: 600; }
+
+  /* Moldura do celular */
+  .cel { width: 390px; height: 780px; border-radius: 28px; background: var(--bg); box-shadow: var(--pop); overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .cel .status { height: 34px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 13px; font-weight: 600; }
+  .cel .tela { flex: 1; display: flex; flex-direction: column; padding: 8px 20px 20px; min-height: 0; overflow-y: auto; }
+  .cel .tela > * { flex-shrink: 0; }
+  .cel .fim { padding-top: 14px; }
+  .cel .cab { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+  .cel .cab .quem { font-size: 15px; font-weight: 600; }
+  .cel .cab .quem small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+  .cel .cab .sp { flex: 1; }
+  .cel h2 { font-size: 24px; font-weight: 600; letter-spacing: -.01em; margin: 24px 0 6px; }
+  .cel .apoio { color: var(--muted); font-size: 15px; margin: 0 0 24px; text-wrap: pretty; }
+  .cel .campo label { font-size: 14px; }
+  .cel .campo input { height: 52px; font-size: 18px; border-radius: 10px; padding: 0 14px; }
+  .cel .pilha { display: grid; gap: 16px; }
+  .cel .fim { margin-top: auto; }
+  .grande { width: 100%; height: 56px; border-radius: 14px; font-size: 17px; }
+
+  /* Navegação inferior: dois itens */
+  .nav { flex: none; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); background: var(--card); padding-bottom: 14px; }
+  .nav a { display: grid; justify-items: center; gap: 3px; padding: 9px 0 4px; font-size: 12.5px; color: var(--muted); text-decoration: none; font-weight: 500; }
+  .nav a.on { color: var(--accent); font-weight: 600; }
+  .nav svg.i { width: 22px; height: 22px; }
+
+  /* Relógio do servidor */
+  .relogio { text-align: center; margin: 40px 0 8px; }
+  .relogio .data { font-size: 15px; color: var(--muted); }
+  .relogio .h { font-family: var(--f-relogio); font-variant-numeric: tabular-nums; font-size: 64px; font-weight: 600; letter-spacing: -.02em; line-height: 1.05; margin-top: 4px; }
+  .relogio .h span { font-size: 34px; color: var(--muted); font-weight: 500; margin-left: 2px; }
+  .relogio .fonte { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .relogio .fonte::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
+
+  .hoje { margin: 28px 0 0; display: grid; gap: 0; background: var(--card); border-radius: 12px; box-shadow: var(--shadow), 0 0 0 1px var(--line); }
+  .hoje div { display: flex; justify-content: space-between; padding: 12px 16px; font-size: 15px; }
+  .hoje div + div { border-top: 1px solid var(--line2); }
+  .hoje b { font-family: var(--f-relogio); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .hoje .falta { color: var(--apagado); }
+
+  .marcar { width: 100%; height: 72px; border-radius: 16px; border: 0; background: var(--accent); color: var(--accent-ink); font-size: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 100ms var(--ease); }
+  .marcar:active { transform: scale(.97); }
+  .marcar:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--anel); }
+  .marcar.saida { background: var(--ink); color: var(--card); }
+  .marcar[aria-busy="true"] { opacity: .75; cursor: progress; }
+  .marcar svg.i { width: 24px; height: 24px; }
+  .sob { text-align: center; font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
+
+  .gira { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: gira .8s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+
+  /* Comprovante */
+  .ok { display: flex; align-items: center; gap: 12px; margin: 28px 0 18px; }
+  .ok .marca { width: 44px; height: 44px; border-radius: 50%; background: var(--acc-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+  .ok .marca svg.i { width: 24px; height: 24px; stroke-width: 2.4; }
+  .ok h2 { margin: 0; font-size: 22px; }
+  .ok p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .entra { animation: entra 220ms var(--ease) both; }
+  @keyframes entra { from { opacity: 0; transform: translateY(12px); } }
+
+  /* Mapa: onde o funcionário está agora */
+  :root { --mapa-terra: #e6ebe5; --mapa-quadra: #d9e0d8; --mapa-verde: #d5e8cf; --mapa-rua: #fff; --mapa-faixa: #c9d1ca; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mapa-terra: #1d241f; --mapa-quadra: #263029; --mapa-verde: #1f3324; --mapa-rua: #343f37; --mapa-faixa: #49554c; } }
+  :root[data-theme="dark"] { --mapa-terra: #1d241f; --mapa-quadra: #263029; --mapa-verde: #1f3324; --mapa-rua: #343f37; --mapa-faixa: #49554c; }
+  .mapa { margin-top: 12px; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow), 0 0 0 1px var(--line); background: var(--card); }
+  .mapa .area { position: relative; height: 132px; }
+  .mapa .area svg.base { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mapa .alvo { position: absolute; left: 50%; top: 52%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--anel); border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+  .mapa .alvo::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--card), 0 1px 4px rgba(0,0,0,.3); }
+  .mapa .leg { display: flex; align-items: center; gap: 8px; padding: 9px 12px; font-size: 13px; border-top: 1px solid var(--line2); }
+  .mapa .leg svg.i { width: 16px; height: 16px; color: var(--accent); }
+  .mapa .leg b { font-weight: 600; }
+  .mapa .leg span { color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
+  .mapa .leg.novo svg.i { color: var(--muted); }
+  .mapa .leg.novo b { font-weight: 500; color: var(--muted); }
+  .mapa.offline .area { display: grid; place-items: center; background: repeating-linear-gradient(135deg, var(--mapa-terra) 0 10px, var(--mapa-quadra) 10px 20px); color: var(--muted); font-size: 13px; text-align: center; padding: 0 24px; }
+  .mapa.offline .leg svg.i { color: var(--b-enviada); }
+
+  /* Guardada no celular: canhoto ainda sem NSR */
+  .canhoto.pendente { --papel: var(--card); border-radius: 12px; outline: 1.5px dashed var(--b-enviada); outline-offset: -1.5px; box-shadow: none; margin-top: 0; }
+  .canhoto.pendente::before { display: none; }
+  .canhoto.pendente .nsr b { color: var(--apagado); }
+  .canhoto.pendente .hash { font-family: var(--f-base); font-size: 12.5px; }
+
+  /* Aviso de envio depois que o sinal volta */
+  .enviou { display: flex; gap: 10px; align-items: flex-start; background: var(--acc-soft); color: var(--accent); border-radius: 12px; padding: 12px 14px; margin-top: 12px; font-size: 14px; }
+  .enviou p { margin: 0; color: var(--ink); }
+  .enviou b { display: block; }
+  .enviou svg.i { width: 20px; height: 20px; stroke-width: 2.4; margin-top: 1px; }
+
+  /* Erro */
+  .faixa-erro { background: var(--danger-soft); color: var(--danger); border-radius: 12px; padding: 14px 16px; font-size: 15px; display: flex; gap: 10px; margin-top: 24px; }
+  .faixa-erro p { margin: 0; color: var(--ink); }
+  .faixa-erro b { display: block; color: var(--danger); margin-bottom: 2px; }
+
+  /* PIN */
+  .pontos { display: flex; justify-content: center; gap: 14px; margin: 8px 0 28px; }
+  .pontos i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--campo-borda-forte); }
+  .pontos i.on { background: var(--ink); border-color: var(--ink); }
+  .teclado { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .teclado button { height: 64px; border-radius: 14px; border: 0; background: var(--card); box-shadow: var(--shadow), 0 0 0 1px var(--line2); font-family: var(--f-relogio); font-size: 26px; font-weight: 500; transition: transform 100ms var(--ease); }
+  .teclado button:active { transform: scale(.96); background: var(--hover); }
+  .teclado button.vazio { visibility: hidden; }
+  .teclado button.apaga { background: none; box-shadow: none; display: flex; align-items: center; justify-content: center; padding: 0; color: var(--lapis); }
+  .teclado button.apaga svg { display: block; }
+
+  /* Minhas marcações */
+  .mes { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 12px; }
+  .mes h2 { margin: 0; font-size: 20px; }
+  .mes small { color: var(--muted); font-size: 13px; display: block; font-weight: 400; }
+  .lista { overflow: auto; margin: 0 -20px; padding: 0 20px 12px; display: grid; gap: 8px; align-content: start; }
+  .dia { background: var(--card); border-radius: 12px; box-shadow: var(--shadow), 0 0 0 1px var(--line); padding: 12px 14px; display: grid; grid-template-columns: 52px 1fr auto; gap: 4px 12px; align-items: center; }
+  .dia .d { font-family: var(--f-relogio); font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 600; line-height: 1; }
+  .dia .d small { display: block; font-family: var(--f-base); font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 3px; }
+  .dia .hs { font-family: var(--f-relogio); font-variant-numeric: tabular-nums; font-size: 17px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .dia .hs em { font-style: normal; color: var(--apagado); }
+  .dia .nsrs { grid-column: 2 / 4; font-size: 12px; color: var(--muted); }
+  .dia.domingo { background: none; box-shadow: 0 0 0 1px var(--line2); }
+  .dia.domingo .d, .dia.domingo .hs { color: var(--apagado); }
+  .total { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 2px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  /* Aberto num celular de verdade: sem moldura, cada tela na largura toda */
+  @media (max-width: 480px) {
+    .pagina { padding: 16px 0 40px; }
+    .pagina > header { padding: 0 16px; }
+    .galeria { gap: 28px; }
+    figure { width: 100%; }
+    figcaption { margin-left: 16px; }
+    .cel { width: 100%; height: 100svh; border-radius: 0; box-shadow: none; }
+    .cel .status { display: none; }
+  }
+
+  /* Modo slide: uma tela por vez, arrastando para o lado (celular) ou com as setas (PC) */
+  .barra-slides { display: none; }
+  body.slides { overflow: hidden; }
+  body.slides .pagina { padding: 0; }
+  body.slides .pagina > header { display: none; }
+  body.slides .barra-slides { display: flex; align-items: center; gap: 8px; position: fixed; inset: 0 0 auto; height: 52px; padding: 0 10px; background: var(--card); border-bottom: 1px solid var(--line); z-index: 3; }
+  .barra-slides .titulo { flex: 1; min-width: 0; text-align: center; font-size: 14px; line-height: 1.25; }
+  .barra-slides .titulo b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .barra-slides .titulo small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .barra-slides .btn { height: 40px; min-width: 40px; padding: 0 10px; }
+  body.slides .galeria { position: fixed; inset: 52px 0 0; display: flex; flex-wrap: nowrap; gap: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  body.slides .galeria::-webkit-scrollbar { display: none; }
+  body.slides figure { flex: 0 0 100%; height: 100%; scroll-snap-align: center; scroll-snap-stop: always; display: grid; place-items: center; padding: 16px 0; }
+  body.slides figcaption { display: none; }
+  body.slides .cel { height: min(780px, 100%); }
+  @media (max-width: 480px) {
+    body.slides figure { padding: 0; }
+    body.slides .cel { width: 100%; height: 100%; }
+  }
+
+  /* Celular de tela baixa: tudo mais compacto para caber sem rolar */
+  @media (max-width: 480px) and (max-height: 780px) {
+    .relogio { margin: 14px 0 4px; }
+    .relogio .h { font-size: 54px; }
+    .relogio .h span { font-size: 28px; }
+    .hoje { margin-top: 16px; grid-template-columns: 1fr 1fr; }
+    .hoje div { padding: 10px 14px; }
+    .hoje div + div { border-top: 0; border-left: 1px solid var(--line2); }
+    .mapa .area { height: 104px; }
+    .marcar { height: 64px; }
+    .cel h2 { margin-top: 12px; }
+  }
+  @media (max-width: 480px) and (max-height: 660px) {
+    .relogio { margin: 6px 0 2px; }
+    .relogio .h { font-size: 48px; }
+    .relogio .fonte { margin-top: 2px; }
+    .hoje { margin-top: 10px; }
+    .mapa { margin-top: 10px; }
+    .mapa .area { height: 72px; }
+    .mapa .leg { padding: 7px 12px; }
+    .marcar { height: 58px; }
+    .cel .fim { padding-top: 10px; }
+  }
+  .hoje b small { display: block; text-align: right; }
+  .total b { font-family: var(--f-relogio); font-variant-numeric: tabular-nums; font-size: 22px; color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-dedo" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.5 15a1.5 1.5 0 0 1 2.4-1.8L9 15"/></symbol>
+  <symbol id="i-apaga" viewBox="0 0 24 24"><path d="M8.5 5H20a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H8.5L3 12z"/><path d="M12 9.5l5 5m0-5l-5 5"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 9v4m0 3.5v.01"/><path d="M10.3 4.2L2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-nuvem" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/><path d="M12 11v4m0 0l-1.8-1.8M12 15l1.8-1.8"/></symbol>
+  <symbol id="i-pino" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <!-- Base desenhada do mapa (só wireframe; no app vem do OpenStreetMap) -->
+  <symbol id="mapa-base" viewBox="0 0 350 150">
+    <rect width="350" height="150" fill="var(--mapa-terra)"/>
+    <path d="M0 112 C60 96 120 118 190 100 S300 70 350 78 V150 H0z" fill="var(--mapa-verde)"/>
+    <rect x="132" y="38" width="96" height="58" rx="3" fill="var(--mapa-quadra)"/>
+    <rect x="22" y="18" width="70" height="40" rx="3" fill="var(--mapa-quadra)"/>
+    <rect x="258" y="20" width="70" height="34" rx="3" fill="var(--mapa-quadra)"/>
+    <path d="M-10 70 H360" stroke="var(--mapa-rua)" stroke-width="11"/>
+    <path d="M112 -10 V160" stroke="var(--mapa-rua)" stroke-width="8"/>
+    <path d="M244 -10 C238 50 250 100 238 160" stroke="var(--mapa-rua)" stroke-width="8" fill="none"/>
+    <path d="M-10 70 H360" stroke="var(--mapa-faixa)" stroke-width="1" stroke-dasharray="6 6"/>
+  </symbol>
+  <symbol id="i-volta" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+</svg>
+
+<div class="barra-slides" role="toolbar" aria-label="Passar as telas">
+  <button class="btn" id="sAnt" aria-label="Tela anterior"><svg class="i"><use href="#i-volta"/></svg></button>
+  <div class="titulo" aria-live="polite"><b id="sTit"></b><small id="sNum"></small></div>
+  <button class="btn" id="sProx" aria-label="Próxima tela"><svg class="i" style="transform:scaleX(-1)"><use href="#i-volta"/></svg></button>
+  <button class="btn" id="sSai">Sair</button>
+</div>
+
+<div class="pagina">
+  <header>
+    <div>
+      <h1>Telas do celular</h1>
+    </div>
+    <span class="sp"></span>
+    <a class="btn" href="index.html">Design system</a>
+    <a class="btn" href="admin.html">Painel do administrador</a>
+    <button class="btn p" id="abreSlides">Passar as telas</button>
+    <button class="btn" id="tema"><svg class="i"><use href="#i-sol"/></svg><span>Tema</span></button>
+  </header>
+
+  <div class="galeria">
+
+    <!-- 1. Ativação -->
+    <figure>
+      <figcaption><b>1. Ativar aparelho</b></figcaption>
+      <div class="cel">
+        <div class="status"><span>06:48</span><span>4G</span></div>
+        <div class="tela">
+          <h2>Ativar este celular</h2>
+          <p class="apoio">Use o código que o escritório te passou. Ele vale uma vez só e prende o ponto a este aparelho.</p>
+          <div class="pilha">
+            <div class="campo">
+              <label for="cod">Código de ativação</label>
+              <input id="cod" class="cod" value="K7Q-4M2" autocomplete="one-time-code" autocapitalize="characters" style="font-family:var(--f-cod);letter-spacing:.12em">
+            </div>
+            <div class="campo">
+              <label for="cpf">CPF</label>
+              <input id="cpf" class="num" inputmode="numeric" value="123.456.789-09">
+            </div>
+          </div>
+          <div class="fim">
+            <button class="btn p grande">Continuar</button>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 2. PIN -->
+    <figure>
+      <figcaption><b>2. PIN</b></figcaption>
+      <div class="cel">
+        <div class="status"><span>06:49</span><span>4G</span></div>
+        <div class="tela">
+          <h2>Crie um PIN de 6 números</h2>
+          <p class="apoio">Você vai digitar ele para abrir o ponto. Não use a data de nascimento.</p>
+          <div class="pontos" aria-label="3 de 6 dígitos"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+          <div class="teclado fim">
+            <button>1</button><button>2</button><button>3</button>
+            <button>4</button><button>5</button><button>6</button>
+            <button>7</button><button>8</button><button>9</button>
+            <button class="vazio" tabindex="-1"></button><button>0</button>
+            <button class="apaga" aria-label="Apagar"><svg class="i" style="width:30px;height:30px"><use href="#i-apaga"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 3. Marcar -->
+    <figure>
+      <figcaption><b>3. Marcar entrada</b></figcaption>
+      <div class="cel">
+        <div class="status"><span>06:52</span><span>4G</span></div>
+        <div class="tela">
+          <div class="cab">
+            <div class="quem">João Batista da Silva<small>Pátio</small></div>
+          </div>
+          <div class="relogio">
+            <div class="data">Sexta, 27 de novembro</div>
+            <div class="h"><span id="hm" style="all:unset">06:52</span><span id="ss">14</span></div>
+            <div class="fonte">hora do servidor</div>
+          </div>
+          <div class="hoje">
+            <div><span>Entrada</span><b class="falta">—</b></div>
+            <div><span>Saída</span><b class="falta">—</b></div>
+          </div>
+          <div class="mapa" aria-label="Sua localização agora">
+            <div class="area"><svg class="base" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#mapa-base"/></svg><i class="alvo"></i></div>
+            <div class="leg"><svg class="i"><use href="#i-pino"/></svg><b>Pátio Artuga</b><span>precisão 12 m</span></div>
+          </div>
+          <div class="fim">
+            <button class="marcar"><svg class="i"><use href="#i-dedo"/></svg>Marcar entrada</button>
+            <p class="sob">Última: ontem, saída 17:04</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a class="on" href="#"><svg class="i"><use href="#i-relogio"/></svg>Marcar</a>
+          <a href="#"><svg class="i"><use href="#i-lista"/></svg>Minhas marcações</a>
+        </nav>
+      </div>
+    </figure>
+
+    <!-- 4. Registrando -->
+    <figure>
+      <figcaption><b>4. Registrando</b></figcaption>
+      <div class="cel">
+        <div class="status"><span>06:52</span><span>4G</span></div>
+        <div class="tela">
+          <div class="cab">
+            <div class="quem">João Batista da Silva<small>Pátio</small></div>
+          </div>
+          <div class="relogio">
+            <div class="data">Sexta, 27 de novembro</div>
+            <div class="h">06:52<span>15</span></div>
+            <div class="fonte">hora do servidor</div>
+          </div>
+          <div class="hoje">
+            <div><span>Entrada</span><b class="falta">—</b></div>
+            <div><span>Saída</span><b class="falta">—</b></div>
+          </div>
+          <div class="mapa" aria-label="Sua localização agora">
+            <div class="area"><svg class="base" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#mapa-base"/></svg><i class="alvo"></i></div>
+            <div class="leg"><svg class="i"><use href="#i-pino"/></svg><b>Pátio Artuga</b><span>precisão 12 m</span></div>
+          </div>
+          <div class="fim">
+            <button class="marcar" aria-busy="true" disabled><span class="gira"></span>Registrando…</button>
+            <p class="sob">Aguarde…</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a class="on" href="#"><svg class="i"><use href="#i-relogio"/></svg>Marcar</a>
+          <a href="#"><svg class="i"><use href="#i-lista"/></svg>Minhas marcações</a>
+        </nav>
+      </div>
+    </figure>
+
+    <!-- 5. Comprovante -->
+    <figure>
+      <figcaption><b>5. Comprovante</b></figcaption>
+      <div class="cel">
+        <div class="status"><span>06:52</span><span>4G</span></div>
+        <div class="tela">
+          <div class="ok">
+            <div class="marca"><svg class="i"><use href="#i-ok"/></svg></div>
+            <div><h2>Entrada registrada</h2><p>Ficou gravada no servidor.</p></div>
+          </div>
+          <div class="canhoto entra">
+            <div class="topo">
+              <div class="nsr">NSR<b>1041</b></div>
+              <div class="hora">06:52:15<small>27/11/2026</small></div>
+            </div>
+            <dl>
+              <dt>Funcionário</dt><dd>João Batista da Silva</dd>
+              <dt>CPF</dt><dd class="num">123.456.789-09</dd>
+              <dt>Empregador</dt><dd>Artuga Terraplenagem</dd>
+              <dt>Local</dt><dd>Pátio</dd>
+              <dt>Localização</dt><dd class="num">−26,9943 · −48,6352 (12 m)</dd>
+            </dl>
+            <div class="hash">SHA-256 9f3c2a71 e04b8d5c 1a6f93e2 7bd0c448 5e21a9f0 c37d6b18 82e4f05a d91c3b76</div>
+          </div>
+          <div class="fim" style="display:grid;gap:10px">
+            <button class="btn p grande">Pronto</button>
+            <p class="sob" style="margin:0">Fica em Minhas marcações.</p>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 5b. Depois da entrada: o mesmo botão vira saída -->
+    <figure>
+      <figcaption><b>6. Marcar saída</b></figcaption>
+      <div class="cel">
+        <div class="status"><span>17:03</span><span>4G</span></div>
+        <div class="tela">
+          <div class="cab">
+            <div class="quem">João Batista da Silva<small>Pátio</small></div>
+          </div>
+          <div class="relogio">
+            <div class="data">Sexta, 27 de novembro</div>
+            <div class="h">17:03<span>27</span></div>
+            <div class="fonte">hora do servidor</div>
+          </div>
+          <div class="hoje">
+            <div><span>Entrada</span><b>06:52</b></div>
+            <div><span>Saída</span><b class="falta">—</b></div>
+          </div>
+          <div class="mapa" aria-label="Sua localização agora">
+            <div class="area"><svg class="base" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#mapa-base"/></svg><i class="alvo"></i></div>
+            <div class="leg"><svg class="i"><use href="#i-pino"/></svg><b>Pátio Artuga</b><span>precisão 12 m</span></div>
+          </div>
+          <div class="fim">
+            <button class="marcar saida"><svg class="i"><use href="#i-dedo"/></svg>Marcar saída</button>
+            <p class="sob">Última: hoje, entrada 06:52</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a class="on" href="#"><svg class="i"><use href="#i-relogio"/></svg>Marcar</a>
+          <a href="#"><svg class="i"><use href="#i-lista"/></svg>Minhas marcações</a>
+        </nav>
+      </div>
+    </figure>
+
+    <!-- 5c. Obra que ainda não está cadastrada: marca igual -->
+    <figure>
+      <figcaption><b>7. Obra não cadastrada</b></figcaption>
+      <div class="cel">
+        <div class="status"><span>07:18</span><span>4G</span></div>
+        <div class="tela">
+          <div class="cab">
+            <div class="quem">Antônio Ferreira<small>Artuga Terraplenagem</small></div>
+          </div>
+          <div class="relogio">
+            <div class="data">Sexta, 27 de novembro</div>
+            <div class="h">07:18<span>40</span></div>
+            <div class="fonte">hora do servidor</div>
+          </div>
+          <div class="hoje">
+            <div><span>Entrada</span><b class="falta">—</b></div>
+            <div><span>Saída</span><b class="falta">—</b></div>
+          </div>
+          <div class="mapa" aria-label="Sua localização agora">
+            <div class="area"><svg class="base" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#mapa-base"/></svg><i class="alvo"></i></div>
+            <div class="leg novo"><svg class="i"><use href="#i-pino"/></svg><b>Local não cadastrado</b><span>precisão 9 m</span></div>
+          </div>
+          <div class="fim">
+            <button class="marcar"><svg class="i"><use href="#i-dedo"/></svg>Marcar entrada</button>
+            <p class="sob">Última: ontem, saída 17:10</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a class="on" href="#"><svg class="i"><use href="#i-relogio"/></svg>Marcar</a>
+          <a href="#"><svg class="i"><use href="#i-lista"/></svg>Minhas marcações</a>
+        </nav>
+      </div>
+    </figure>
+
+    <!-- 6. Sem sinal: marca do mesmo jeito -->
+    <figure>
+      <figcaption><b>8. Sem sinal</b></figcaption>
+      <div class="cel">
+        <div class="status"><span>06:53</span><span>sem sinal</span></div>
+        <div class="tela">
+          <div class="cab">
+            <div class="quem">João Batista da Silva<small>Pátio</small></div>
+          </div>
+          <div class="relogio">
+            <div class="data">Sexta, 27 de novembro</div>
+            <div class="h">06:53<span>02</span></div>
+            <div class="fonte" style="--brand:var(--b-enviada)">sem sinal · hora do celular</div>
+          </div>
+          <div class="hoje">
+            <div><span>Entrada</span><b class="falta">—</b></div>
+            <div><span>Saída</span><b class="falta">—</b></div>
+          </div>
+          <div class="mapa offline" aria-label="Sua localização agora">
+            <div class="area">O mapa aparece quando voltar o sinal. A localização do GPS vai junto com a marcação.</div>
+            <div class="leg"><svg class="i"><use href="#i-pino"/></svg><b>GPS ok</b><span>−26,9943 · −48,6352</span></div>
+          </div>
+          <div class="fim">
+            <button class="marcar"><svg class="i"><use href="#i-dedo"/></svg>Marcar entrada</button>
+            <p class="sob">Pode marcar. Envia quando voltar o sinal.</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a class="on" href="#"><svg class="i"><use href="#i-relogio"/></svg>Marcar</a>
+          <a href="#"><svg class="i"><use href="#i-lista"/></svg>Minhas marcações</a>
+        </nav>
+      </div>
+    </figure>
+
+    <!-- 7. Guardada no celular -->
+    <figure>
+      <figcaption><b>9. Guardada no celular</b></figcaption>
+      <div class="cel">
+        <div class="status"><span>06:53</span><span>sem sinal</span></div>
+        <div class="tela">
+          <div class="ok">
+            <div class="marca" style="background:var(--b-enviada-bg);color:var(--b-enviada)"><svg class="i"><use href="#i-nuvem"/></svg></div>
+            <div><h2>Entrada guardada</h2><p>Envia sozinha quando voltar o sinal. Não precisa marcar de novo.</p></div>
+          </div>
+          <div class="canhoto entra pendente">
+            <div class="topo">
+              <div class="nsr">NSR<b>…</b></div>
+              <div class="hora">06:53:02<small>27/11/2026, hora do celular</small></div>
+            </div>
+            <dl>
+              <dt>Funcionário</dt><dd>João Batista da Silva</dd>
+              <dt>Situação</dt><dd><span class="selo enviada">esperando sinal</span></dd>
+            </dl>
+            <div class="hash" style="word-break:normal;font-family:var(--f-base);font-size:12.5px">O NSR e o código de conferência aparecem aqui quando a marcação chegar ao servidor.</div>
+          </div>
+          <div class="fim" style="display:grid;gap:10px">
+            <button class="btn p grande">Pronto</button>
+            <p class="sob" style="margin:0">No iPhone, abra o ponto de novo quando tiver sinal para enviar.</p>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <!-- 8. Enviada depois -->
+    <figure>
+      <figcaption><b>10. Sinal voltou</b></figcaption>
+      <div class="cel">
+        <div class="status"><span>08:10</span><span>4G</span></div>
+        <div class="tela">
+          <div class="cab">
+            <div class="quem">João Batista da Silva<small>Pátio</small></div>
+          </div>
+          <div class="enviou entra" role="status">
+            <svg class="i"><use href="#i-ok"/></svg>
+            <p><b>Entrada das 06:53 enviada.</b>NSR 1046</p>
+          </div>
+          <div class="relogio" style="margin-top:24px">
+            <div class="data">Sexta, 27 de novembro</div>
+            <div class="h">08:10<span>44</span></div>
+            <div class="fonte">hora do servidor</div>
+          </div>
+          <div class="hoje">
+            <div><span>Entrada</span><b>06:53 <small style="font-weight:400;color:var(--muted);font-size:12px">sem sinal</small></b></div>
+            <div><span>Saída</span><b class="falta">—</b></div>
+          </div>
+          <div class="fim">
+            <button class="marcar saida"><svg class="i"><use href="#i-dedo"/></svg>Marcar saída</button>
+            <p class="sob">Última: hoje, entrada 06:53</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <a class="on" href="#"><svg class="i"><use href="#i-relogio"/></svg>Marcar</a>
+          <a href="#"><svg class="i"><use href="#i-lista"/></svg>Minhas marcações</a>
+        </nav>
+      </div>
+    </figure>
+
+    <!-- 7. Minhas marcações -->
+    <figure>
+      <figcaption><b>11. Minhas marcações</b></figcaption>
+      <div class="cel">
+        <div class="status"><span>12:10</span><span>4G</span></div>
+        <div class="tela">
+          <div class="mes">
+            <button class="btn" aria-label="Ciclo anterior" style="width:40px;height:40px;padding:0"><svg class="i"><use href="#i-volta"/></svg></button>
+            <h2 style="text-align:center">Novembro<small>26/10 a 25/11</small></h2>
+            <button class="btn" aria-label="Próximo ciclo" style="width:40px;height:40px;padding:0;transform:scaleX(-1)"><svg class="i"><use href="#i-volta"/></svg></button>
+          </div>
+          <div class="lista">
+            <div class="dia"><div class="d">25<small>qua</small></div><div class="hs"><span>06:55</span><span>17:02</span></div><span class="selo paga">ok</span><div class="nsrs">NSR 1031 · 1036</div></div>
+            <div class="dia"><div class="d">24<small>ter</small></div><div class="hs"><span>06:49</span><em>sem saída</em></div><span class="selo enviada">falta</span><div class="nsrs">NSR 1022, avise o encarregado</div></div>
+            <div class="dia"><div class="d">23<small>seg</small></div><div class="hs"><span>07:00</span><span>17:10</span></div><span class="selo fechada">incluída</span><div class="nsrs">NSR 1013 · saída incluída pelo escritório: “celular sem bateria”</div></div>
+            <div class="dia domingo"><div class="d">22<small>dom</small></div><div class="hs"><em>folga</em></div><span></span></div>
+            <div class="dia"><div class="d">21<small>sáb</small></div><div class="hs"><span>07:02</span><span>11:58</span></div><span class="selo paga">ok</span><div class="nsrs">NSR 1001 · 1007</div></div>
+            <div class="dia"><div class="d">20<small>sex</small></div><div class="hs"><span>06:51</span><span>17:05</span></div><span class="selo paga">ok</span><div class="nsrs">NSR 0989 · 0995</div></div>
+          </div>
+          <div class="total"><span>Total no ciclo</span><b>176:40</b></div>
+        </div>
+        <nav class="nav">
+          <a href="#"><svg class="i"><use href="#i-relogio"/></svg>Marcar</a>
+          <a class="on" href="#"><svg class="i"><use href="#i-lista"/></svg>Minhas marcações</a>
+        </nav>
+      </div>
+    </figure>
+
+  </div>
+</div>
+
+<script>
+  // Só para o wireframe: relógio andando e troca de tema.
+  const ss = document.getElementById('ss'), hm = document.getElementById('hm');
+  let s = 14, m = 52;
+  setInterval(() => { s = (s + 1) % 60; if (!s) m = (m + 1) % 60; ss.textContent = String(s).padStart(2, '0'); hm.textContent = '06:' + String(m).padStart(2, '0'); }, 1000);
+  // Modo slide: abre com o botão ou com ?slides no endereço (bom para mandar o link para o celular).
+  const gal = document.querySelector('.galeria'), figs = [...gal.querySelectorAll('figure')];
+  const atual = () => Math.round(gal.scrollLeft / gal.clientWidth);
+  function marca() {
+    const i = Math.min(figs.length - 1, Math.max(0, atual()));
+    const cap = figs[i].querySelector('figcaption');
+    document.getElementById('sTit').textContent = cap.querySelector('b').textContent.replace(/^\d+\.\s*/, '');
+    document.getElementById('sNum').textContent = `${i + 1} de ${figs.length}`;
+    document.getElementById('sAnt').disabled = i === 0;
+    document.getElementById('sProx').disabled = i === figs.length - 1;
+  }
+  const vai = d => gal.scrollTo({ left: (atual() + d) * gal.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  function slides(ligar) {
+    document.body.classList.toggle('slides', ligar);
+    if (!ligar) history.replaceState(null, '', '?galeria'); else if (!location.search) history.replaceState(null, '', '?slides');
+    if (ligar) { gal.scrollLeft = 0; marca(); }
+  }
+  gal.addEventListener('scroll', () => document.body.classList.contains('slides') && marca(), { passive: true });
+  addEventListener('resize', () => document.body.classList.contains('slides') && marca());
+  document.getElementById('abreSlides').onclick = () => slides(true);
+  document.getElementById('sSai').onclick = () => slides(false);
+  document.getElementById('sAnt').onclick = () => vai(-1);
+  document.getElementById('sProx').onclick = () => vai(1);
+  addEventListener('keydown', e => {
+    if (!document.body.classList.contains('slides')) return;
+    if (e.key === 'ArrowRight') vai(1);
+    if (e.key === 'ArrowLeft') vai(-1);
+    if (e.key === 'Escape') slides(false);
+  });
+  const qs = new URLSearchParams(location.search);
+  if (qs.has('slides') || (matchMedia('(max-width: 480px)').matches && !qs.has('galeria'))) { slides(true); const n = Number(qs.get('tela')) - 1; if (n > 0) addEventListener('load', () => { gal.scrollTo({ left: figs[Math.min(n, figs.length - 1)].offsetLeft, behavior: 'instant' }); marca(); }); }
+</script>
+</body>
+</html>

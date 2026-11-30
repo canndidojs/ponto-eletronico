@@ -1,0 +1,118 @@
+/* Tokens do Ponto Eletrônico: mesmos nomes e valores do Gestão Artuga, mais os do canhoto. */
+:root {
+  color-scheme: light;
+  --bg: #f0f3f0; --card: #fff; --ink: #1d2520; --lapis: #4b554e; --muted: #667069; --apagado: #97a19a;
+  --line: rgba(24, 44, 31, .13); --line2: rgba(24, 44, 31, .07); --hover: #f6f8f6;
+  --campo: #f8faf8; --campo-borda: rgba(24, 44, 31, .17); --campo-borda-forte: rgba(24, 44, 31, .32);
+  --accent: #2e7d4f; --accent-ink: #fff; --acc-soft: #e1f0e7; --anel: rgba(46, 125, 79, .22);
+  --brand: #6abf4b;
+  --side: #1a211d; --side-ink: #bcc7c0; --side-mut: #9aa69e; --side-on: #27342c; --side-line: #2a342d;
+  --danger: #c0392b; --danger-soft: #fbe9e6;
+  --b-aberta-bg: #eceeed; --b-aberta: #4b554e;
+  --b-fechada-bg: #e2eaf6; --b-fechada: #2a4a7c;
+  --b-enviada-bg: #fdf0d3; --b-enviada: #865600;
+  --b-paga-bg: #dff0e5; --b-paga: #1d5a37;
+  --b-alerta-bg: #fbe3df; --b-alerta: #8e2a20;
+  --shadow: 0 0 0 1px rgba(24, 44, 31, .04), 0 1px 2px rgba(20, 30, 24, .05);
+  --pop: 0 0 0 1px rgba(24, 44, 31, .08), 0 12px 32px rgba(15, 25, 19, .18);
+  --papel: #fbfcf8; --serrilha: 7px;
+  --f-base: system-ui, "Segoe UI", Roboto, sans-serif;
+  --f-relogio: Bahnschrift, "DIN Alternate", system-ui, "Segoe UI", sans-serif;
+  --f-cod: Consolas, ui-monospace, "Cascadia Mono", monospace;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111512; --card: #1a201c; --ink: #e6ebe7; --lapis: #b6c0b8; --muted: #96a199; --apagado: #6b766e;
+    --line: rgba(255, 255, 255, .09); --line2: rgba(255, 255, 255, .05); --hover: #202722;
+    --campo: #151a17; --campo-borda: rgba(255, 255, 255, .10); --campo-borda-forte: rgba(255, 255, 255, .22);
+    --accent: #58b37c; --accent-ink: #0c1a11; --acc-soft: #1d3226; --anel: rgba(88, 179, 124, .28);
+    --side: #0c100d; --side-on: #1b2820; --side-line: #1d251f;
+    --danger: #ef6b5b; --danger-soft: #3a1f1b;
+    --b-aberta-bg: #2a312c; --b-aberta: #b6c0b8;
+    --b-fechada-bg: #1f2d46; --b-fechada: #a9c3ee;
+    --b-enviada-bg: #3a2f12; --b-enviada: #f0c76a;
+    --b-paga-bg: #1d3226; --b-paga: #8fd6ab;
+    --b-alerta-bg: #3d201c; --b-alerta: #f1a095;
+    --shadow: 0 0 0 1px rgba(255, 255, 255, .02);
+    --pop: 0 0 0 1px rgba(255, 255, 255, .08), 0 12px 32px rgba(0, 0, 0, .5);
+    --papel: #1f2621;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111512; --card: #1a201c; --ink: #e6ebe7; --lapis: #b6c0b8; --muted: #96a199; --apagado: #6b766e;
+  --line: rgba(255, 255, 255, .09); --line2: rgba(255, 255, 255, .05); --hover: #202722;
+  --campo: #151a17; --campo-borda: rgba(255, 255, 255, .10); --campo-borda-forte: rgba(255, 255, 255, .22);
+  --accent: #58b37c; --accent-ink: #0c1a11; --acc-soft: #1d3226; --anel: rgba(88, 179, 124, .28);
+  --side: #0c100d; --side-on: #1b2820; --side-line: #1d251f;
+  --danger: #ef6b5b; --danger-soft: #3a1f1b;
+  --b-aberta-bg: #2a312c; --b-aberta: #b6c0b8;
+  --b-fechada-bg: #1f2d46; --b-fechada: #a9c3ee;
+  --b-enviada-bg: #3a2f12; --b-enviada: #f0c76a;
+  --b-paga-bg: #1d3226; --b-paga: #8fd6ab;
+  --b-alerta-bg: #3d201c; --b-alerta: #f1a095;
+  --shadow: 0 0 0 1px rgba(255, 255, 255, .02);
+  --pop: 0 0 0 1px rgba(255, 255, 255, .08), 0 12px 32px rgba(0, 0, 0, .5);
+  --papel: #1f2621;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--f-base); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+input, select, textarea { font: inherit; color: var(--ink); }
+h1, h2, h3 { text-wrap: balance; }
+.num { font-variant-numeric: tabular-nums; }
+.cod { font-family: var(--f-cod); font-size: .86em; letter-spacing: .02em; }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Botões */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); font-weight: 500; white-space: nowrap; transition: transform 100ms var(--ease), background-color 120ms; }
+a.btn { text-decoration: none; color: var(--ink); }
+.btn:hover { background: var(--hover); }
+.btn:active { transform: scale(.97); }
+.btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--anel); border-color: var(--accent); }
+.btn.p { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn.p:hover { filter: brightness(1.06); }
+.btn.perigo { color: var(--danger); }
+.btn:disabled { opacity: .5; cursor: default; transform: none; }
+
+/* Campos */
+.campo { display: grid; gap: 5px; }
+.campo label { font-size: 12.5px; font-weight: 500; color: var(--lapis); }
+.campo input, .campo select, .campo textarea { height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--campo-borda); background: var(--campo); transition: border-color 120ms, box-shadow 120ms; }
+.campo textarea { height: auto; min-height: 72px; padding: 8px 10px; resize: vertical; }
+.campo input:hover, .campo select:hover, .campo textarea:hover { border-color: var(--campo-borda-forte); }
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--anel); background: var(--card); }
+.campo small { font-size: 12px; color: var(--muted); }
+
+/* Selos de situação: só os cinco do ERP */
+.selo { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.selo::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.selo.paga { background: var(--b-paga-bg); color: var(--b-paga); }
+.selo.enviada { background: var(--b-enviada-bg); color: var(--b-enviada); }
+.selo.fechada { background: var(--b-fechada-bg); color: var(--b-fechada); }
+.selo.aberta { background: var(--b-aberta-bg); color: var(--b-aberta); }
+.selo.alerta { background: var(--b-alerta-bg); color: var(--b-alerta); }
+
+/* Assinatura: o canhoto */
+.canhoto { position: relative; background: var(--papel); border-radius: 0 0 12px 12px; box-shadow: var(--shadow), 0 0 0 1px var(--line); padding: 18px 18px 14px; margin-top: var(--serrilha); }
+.canhoto::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--serrilha) * -1); height: var(--serrilha);
+  background: radial-gradient(circle at 50% 0, transparent calc(var(--serrilha) - .5px), var(--papel) var(--serrilha)) 0 0 / calc(var(--serrilha) * 2) var(--serrilha) repeat-x; }
+.canhoto .topo { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.canhoto .nsr { font-family: var(--f-relogio); font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted); }
+.canhoto .nsr b { display: block; font-size: 26px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; line-height: 1.1; }
+.canhoto .hora { font-family: var(--f-relogio); font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 600; text-align: right; line-height: 1.1; }
+.canhoto .hora small { display: block; font-family: var(--f-base); font-size: 13px; font-weight: 400; color: var(--muted); }
+.canhoto dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13px; }
+.canhoto dt { color: var(--muted); }
+.canhoto dd { margin: 0; text-align: right; }
+.canhoto .hash { margin-top: 10px; font-family: var(--f-cod); font-size: 11.5px; color: var(--muted); word-break: break-all; line-height: 1.4; }
+
+/* Nada some: marcação desconsiderada */
+.riscada { text-decoration: line-through; text-decoration-color: var(--danger); text-decoration-thickness: 1.5px; color: var(--apagado); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
