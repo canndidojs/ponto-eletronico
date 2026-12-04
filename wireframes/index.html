@@ -1,112 +1,270 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ponto (design system)</title>
-<link rel="stylesheet" href="tokens.css">
-<script src="tema.js"></script>
-<style>
-  .pagina { max-width: 1080px; margin: 0 auto; padding: 24px 28px 56px; }
-  header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-  header h1 { margin: 0; font-size: 23px; font-weight: 600; letter-spacing: -.01em; }
-  header .sp { flex: 1; }
-  .intro { color: var(--muted); margin: 0 0 28px; max-width: 640px; text-wrap: pretty; }
-  h2 { font-size: 15px; font-weight: 600; margin: 32px 0 10px; }
-  .cores { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-  .cor { background: var(--card); border-radius: 10px; box-shadow: var(--shadow), 0 0 0 1px var(--line); overflow: hidden; font-size: 12.5px; }
-  .cor i { display: block; height: 52px; border-bottom: 1px solid var(--line2); }
-  .cor div { padding: 8px 10px; }
-  .cor b { display: block; font-weight: 600; }
-  .cor code { color: var(--muted); font-family: var(--f-cod); font-size: 11.5px; }
-  .tipos { background: var(--card); border-radius: 12px; box-shadow: var(--shadow), 0 0 0 1px var(--line); padding: 4px 20px; }
-  .tipos div { display: grid; grid-template-columns: 200px 1fr; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line2); }
-  .tipos div:last-child { border: 0; }
-  .tipos small { color: var(--muted); font-size: 12px; }
-  .linha { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .dois { display: grid; grid-template-columns: 360px 1fr; gap: 28px; align-items: start; }
-  .dois p { color: var(--muted); margin: 0 0 8px; text-wrap: pretty; }
-  .dois ul { margin: 0; padding-left: 18px; color: var(--lapis); display: grid; gap: 4px; }
-  @media (max-width: 760px) { .dois { grid-template-columns: 1fr; } .tipos div { grid-template-columns: 1fr; gap: 2px; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ponto (design system)</title>
+  <link rel="stylesheet" href="tokens.css">
+  <script src="tema.js"></script>
+  <style>
+    .pagina {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 28px 56px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+
+    header .sp {
+      flex: 1;
+    }
+
+    .intro {
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 640px;
+      text-wrap: pretty;
+    }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 32px 0 10px;
+    }
+
+    .cores {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .cor {
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: var(--shadow), 0 0 0 1px var(--line);
+      overflow: hidden;
+      font-size: 12.5px;
+    }
+
+    .cor i {
+      display: block;
+      height: 52px;
+      border-bottom: 1px solid var(--line2);
+    }
+
+    .cor div {
+      padding: 8px 10px;
+    }
+
+    .cor b {
+      display: block;
+      font-weight: 600;
+    }
+
+    .cor code {
+      color: var(--muted);
+      font-family: var(--f-cod);
+      font-size: 11.5px;
+    }
+
+    .tipos {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: var(--shadow), 0 0 0 1px var(--line);
+      padding: 4px 20px;
+    }
+
+    .tipos div {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      align-items: baseline;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line2);
+    }
+
+    .tipos div:last-child {
+      border: 0;
+    }
+
+    .tipos small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .linha {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .dois {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .dois p {
+      color: var(--muted);
+      margin: 0 0 8px;
+      text-wrap: pretty;
+    }
+
+    .dois ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--lapis);
+      display: grid;
+      gap: 4px;
+    }
+
+    @media (max-width: 760px) {
+      .dois {
+        grid-template-columns: 1fr;
+      }
+
+      .tipos div {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="pagina">
-  <header>
-    <h1>Design system</h1><span class="sp"></span>
-    <a class="btn" href="funcionario.html">Telas do celular</a>
-    <a class="btn" href="admin.html">Painel do administrador</a>
-    <button class="btn" id="tema"><span>Tema</span></button>
-  </header>
-  <p class="intro">Mesmas cores e regras do Gestão Artuga. O que é próprio do ponto: o canhoto, o relógio do servidor e a regra de que nada some. Decisões em <code>.interface-design/system.md</code>.</p>
+  <div class="pagina">
+    <header>
+      <h1>Design system</h1><span class="sp"></span>
+      <a class="btn" href="funcionario.html">Telas do celular</a>
+      <a class="btn" href="admin.html">Painel do administrador</a>
+      <button class="btn" id="tema"><span>Tema</span></button>
+    </header>
+    <p class="intro">Mesmas cores e regras do Gestão Artuga. O que é próprio do ponto: o canhoto, o relógio do servidor
+      e a regra de que nada some. Decisões em <code>.interface-design/system.md</code>.</p>
 
-  <h2>Cores (as do ERP)</h2>
-  <div class="cores">
-    <div class="cor"><i style="background:var(--accent)"></i><div><b>Ação</b><code>--accent</code></div></div>
-    <div class="cor"><i style="background:var(--acc-soft)"></i><div><b>Ação suave</b><code>--acc-soft</code></div></div>
-    <div class="cor"><i style="background:var(--brand)"></i><div><b>Marca Artuga</b><code>--brand</code></div></div>
-    <div class="cor"><i style="background:var(--side)"></i><div><b>Asfalto (menu)</b><code>--side</code></div></div>
-    <div class="cor"><i style="background:var(--bg)"></i><div><b>Concreto (fundo)</b><code>--bg</code></div></div>
-    <div class="cor"><i style="background:var(--card)"></i><div><b>Cartão</b><code>--card</code></div></div>
-    <div class="cor"><i style="background:var(--papel)"></i><div><b>Papel do canhoto</b><code>--papel</code></div></div>
-    <div class="cor"><i style="background:var(--campo)"></i><div><b>Campo</b><code>--campo</code></div></div>
-    <div class="cor"><i style="background:var(--ink)"></i><div><b>Texto</b><code>--ink</code></div></div>
-    <div class="cor"><i style="background:var(--muted)"></i><div><b>Secundário</b><code>--muted</code></div></div>
-    <div class="cor"><i style="background:var(--danger)"></i><div><b>Perigo</b><code>--danger</code></div></div>
-  </div>
-
-  <h2>Selos (só estes cinco)</h2>
-  <div class="linha">
-    <span class="selo paga">registrada</span>
-    <span class="selo enviada">falta marcação</span>
-    <span class="selo fechada">incluída</span>
-    <span class="selo aberta">desconsiderada</span>
-    <span class="selo alerta">aparelho novo</span>
-  </div>
-
-  <h2>Tipografia</h2>
-  <div class="tipos">
-    <div><small>Relógio · celular 64/600</small><span style="font-family:var(--f-relogio);font-size:64px;font-weight:600;letter-spacing:-.02em;line-height:1" class="num">06:52<span style="font-size:34px;color:var(--muted);font-weight:500">15</span></span></div>
-    <div><small>Título de página 23/600</small><span style="font-size:23px;font-weight:600;letter-spacing:-.01em">Espelho de ponto</span></div>
-    <div><small>Número herói 27/600</small><span style="font-family:var(--f-relogio);font-size:27px;font-weight:600" class="num">9 de 11</span></div>
-    <div><small>Total no pé 18/600</small><span style="font-family:var(--f-relogio);font-size:18px;font-weight:600" class="num">176:40</span></div>
-    <div><small>Corpo 14/400 (celular 16)</small><span>Fica registrada à parte, com motivo e autor.</span></div>
-    <div><small>Hash · código</small><span class="cod" style="color:var(--muted)">9f3c2a71e04b8d5c1a6f93e27bd0c448</span></div>
-  </div>
-
-  <h2>Assinatura: o canhoto</h2>
-  <div class="dois">
-    <div class="canhoto">
-      <div class="topo"><div class="nsr">NSR<b>1041</b></div><div class="hora">06:52:15<small>27/11/2026</small></div></div>
-      <dl><dt>Funcionário</dt><dd>João Batista da Silva</dd><dt>Local</dt><dd>Pátio</dd></dl>
-      <div class="hash">SHA-256 9f3c2a71 e04b8d5c 1a6f93e2 7bd0c448 5e21a9f0 c37d6b18 82e4f05a d91c3b76</div>
+    <h2>Cores (as do ERP)</h2>
+    <div class="cores">
+      <div class="cor"><i style="background:var(--accent)"></i>
+        <div><b>Ação</b><code>--accent</code></div>
+      </div>
+      <div class="cor"><i style="background:var(--acc-soft)"></i>
+        <div><b>Ação suave</b><code>--acc-soft</code></div>
+      </div>
+      <div class="cor"><i style="background:var(--brand)"></i>
+        <div><b>Marca Artuga</b><code>--brand</code></div>
+      </div>
+      <div class="cor"><i style="background:var(--side)"></i>
+        <div><b>Asfalto (menu)</b><code>--side</code></div>
+      </div>
+      <div class="cor"><i style="background:var(--bg)"></i>
+        <div><b>Concreto (fundo)</b><code>--bg</code></div>
+      </div>
+      <div class="cor"><i style="background:var(--card)"></i>
+        <div><b>Cartão</b><code>--card</code></div>
+      </div>
+      <div class="cor"><i style="background:var(--papel)"></i>
+        <div><b>Papel do canhoto</b><code>--papel</code></div>
+      </div>
+      <div class="cor"><i style="background:var(--campo)"></i>
+        <div><b>Campo</b><code>--campo</code></div>
+      </div>
+      <div class="cor"><i style="background:var(--ink)"></i>
+        <div><b>Texto</b><code>--ink</code></div>
+      </div>
+      <div class="cor"><i style="background:var(--muted)"></i>
+        <div><b>Secundário</b><code>--muted</code></div>
+      </div>
+      <div class="cor"><i style="background:var(--danger)"></i>
+        <div><b>Perigo</b><code>--danger</code></div>
+      </div>
     </div>
-    <div>
-      <p>Toda marcação aparece como um canhoto de papel: serrilha em cima, NSR à esquerda, hora à direita, hash embaixo.</p>
-      <ul>
-        <li>Comprovante depois de marcar</li>
-        <li>Minhas marcações (versão compacta)</li>
-        <li>Detalhe da marcação no espelho</li>
-        <li>Janelinha de tratamento</li>
-        <li>Último NSR + hash na exportação</li>
-      </ul>
+
+    <h2>Selos (só estes cinco)</h2>
+    <div class="linha">
+      <span class="selo paga">registrada</span>
+      <span class="selo enviada">falta marcação</span>
+      <span class="selo fechada">incluída</span>
+      <span class="selo aberta">desconsiderada</span>
+      <span class="selo alerta">aparelho novo</span>
+    </div>
+
+    <h2>Tipografia</h2>
+    <div class="tipos">
+      <div><small>Relógio · celular 64/600</small><span
+          style="font-family:var(--f-relogio);font-size:64px;font-weight:600;letter-spacing:-.02em;line-height:1"
+          class="num">06:52<span style="font-size:34px;color:var(--muted);font-weight:500">15</span></span></div>
+      <div><small>Título de página 23/600</small><span
+          style="font-size:23px;font-weight:600;letter-spacing:-.01em">Espelho de ponto</span></div>
+      <div><small>Número herói 27/600</small><span style="font-family:var(--f-relogio);font-size:27px;font-weight:600"
+          class="num">9 de 11</span></div>
+      <div><small>Total no pé 18/600</small><span style="font-family:var(--f-relogio);font-size:18px;font-weight:600"
+          class="num">176:40</span></div>
+      <div><small>Corpo 14/400 (celular 16)</small><span>Fica registrada à parte, com motivo e autor.</span></div>
+      <div><small>Hash · código</small><span class="cod"
+          style="color:var(--muted)">9f3c2a71e04b8d5c1a6f93e27bd0c448</span></div>
+    </div>
+
+    <h2>Assinatura: o canhoto</h2>
+    <div class="dois">
+      <div class="canhoto">
+        <div class="topo">
+          <div class="nsr">NSR<b>1041</b></div>
+          <div class="hora">06:52:15<small>27/11/2026</small></div>
+        </div>
+        <dl>
+          <dt>Funcionário</dt>
+          <dd>João Batista da Silva</dd>
+          <dt>Local</dt>
+          <dd>Pátio</dd>
+        </dl>
+        <div class="hash">SHA-256 9f3c2a71 e04b8d5c 1a6f93e2 7bd0c448 5e21a9f0 c37d6b18 82e4f05a d91c3b76</div>
+      </div>
+      <div>
+        <p>Toda marcação aparece como um canhoto de papel: serrilha em cima, NSR à esquerda, hora à direita, hash
+          embaixo.</p>
+        <ul>
+          <li>Comprovante depois de marcar</li>
+          <li>Minhas marcações (versão compacta)</li>
+          <li>Detalhe da marcação no espelho</li>
+          <li>Janelinha de tratamento</li>
+          <li>Último NSR + hash na exportação</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Nada some</h2>
+    <div class="linha" style="font-family:var(--f-relogio);font-size:16px">
+      <span>06:50</span><span class="riscada">06:51</span><span class="selo aberta"
+        style="font-family:var(--f-base)">desconsiderada</span>
+      <span style="font-family:var(--f-base);font-size:13px;color:var(--muted)">“Marcou duas vezes seguidas”</span>
+    </div>
+
+    <h2>Botões e campos</h2>
+    <div class="linha">
+      <button class="btn p">Incluir marcação</button>
+      <button class="btn">Cancelar</button>
+      <button class="btn perigo">Revogar aparelho</button>
+      <button class="btn p" disabled>Desabilitado</button>
+      <div class="campo" style="width:220px"><label for="x">Motivo</label><input id="x"
+          placeholder="mínimo 5 caracteres"></div>
     </div>
   </div>
-
-  <h2>Nada some</h2>
-  <div class="linha" style="font-family:var(--f-relogio);font-size:16px">
-    <span>06:50</span><span class="riscada">06:51</span><span class="selo aberta" style="font-family:var(--f-base)">desconsiderada</span>
-    <span style="font-family:var(--f-base);font-size:13px;color:var(--muted)">“Marcou duas vezes seguidas”</span>
-  </div>
-
-  <h2>Botões e campos</h2>
-  <div class="linha">
-    <button class="btn p">Incluir marcação</button>
-    <button class="btn">Cancelar</button>
-    <button class="btn perigo">Revogar aparelho</button>
-    <button class="btn p" disabled>Desabilitado</button>
-    <div class="campo" style="width:220px"><label for="x">Motivo</label><input id="x" placeholder="mínimo 5 caracteres"></div>
-  </div>
-</div>
 </body>
+
 </html>
