@@ -1,6 +1,7 @@
 // Painel do administrador: entrada com senha + autenticador (TOTP), funcionários e administradores.
 // Regra: nunca innerHTML com dado de fora; só textContent. Quem decide o acesso é o banco
 // (meu_acesso / admin_* exigem aal2); a tela só segue o que o banco responde.
+import { nomeDoAparelho } from '../js/regras.js';
 import {
   ErroApi, temSessao, entrar, sair, fatores, cadastrarAutenticador, confirmarCodigo, rpc, ler,
   sessaoDoLink, definirSenha, funcao,
@@ -236,7 +237,7 @@ async function carregarFuncionarios() {
 function descricaoAparelho(f) {
   if (!f.ativo) return el('span', { class: 'vazio', texto: '—' });
   if (f.aparelho_desde) {
-    return el('span', { class: 'mut', texto: `${f.aparelho_descricao || 'Celular'}, desde ${fmtData.format(new Date(f.aparelho_desde)).slice(0, 5)}` });
+    return el('span', { class: 'mut', texto: `${nomeDoAparelho(f.aparelho_descricao)}, desde ${fmtData.format(new Date(f.aparelho_desde)).slice(0, 5)}` });
   }
   if (f.codigo_expira_em) return selo('enviada', `código até ${quando(f.codigo_expira_em)}`);
   return selo('aberta', 'sem aparelho');

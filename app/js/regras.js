@@ -40,3 +40,9 @@ export function argumentosDeMarcar(item, token, online, agora = Date.now()) {
     p_ms_desde_sinc: item.msDesdeSinc,
   };
 }
+
+/** Nome curto do aparelho a partir do user agent gravado na ativação. */
+export function nomeDoAparelho(ua) {
+  const nomes = [[/iPhone/, 'iPhone'], [/iPad/, 'iPad'], [/Android/, 'Android'], [/Windows/, 'Computador Windows'], [/Macintosh/, 'Mac']];
+  return nomes.find(([r]) => r.test(ua ?? ''))?.[1] ?? 'Celular';
+}

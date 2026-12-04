@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { diaDe, ciclo, minutosDoDia, duracao, argumentosDeMarcar } from '../app/js/regras.js';
+import { diaDe, ciclo, minutosDoDia, duracao, argumentosDeMarcar, nomeDoAparelho } from '../app/js/regras.js';
 
 test('o dia segue o horário de Brasília', () => {
   assert.equal(diaDe('2026-12-05T02:00:00Z'), '2026-12-04');
@@ -26,4 +26,10 @@ test('argumentos de marcar levam a hora do toque e a posição', () => {
   assert.equal(a.p_dh_envio_dispositivo, '1970-01-01T00:00:01.000Z');
   assert.equal(a.p_precisao_m, 12);
   assert.equal(argumentosDeMarcar({ ...item, gps: null }, 't', true).p_latitude, null);
+});
+
+test('o painel mostra um nome curto para o aparelho', () => {
+  assert.equal(nomeDoAparelho('Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X)'), 'iPhone');
+  assert.equal(nomeDoAparelho('Mozilla/5.0 (Linux; Android 10; K)'), 'Android');
+  assert.equal(nomeDoAparelho(null), 'Celular');
 });
