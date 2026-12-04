@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Ponto · Artuga</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/img/icone.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/icone.png">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/app.css">
+<script src="/js/tema.js"></script>
+<script src="/config.js"></script>
+<script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-lista" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-volta" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+</svg>
+
+<!-- Ativação -->
+<main class="tela" id="v-ativar" hidden>
+  <h2>Ativar este celular</h2>
+  <p class="apoio">Use o código que o escritório te passou. Ele vale uma vez só e prende o ponto a este aparelho.</p>
+  <form id="f-ativar" class="pilha" novalidate>
+    <div class="campo"><label for="cod">Código de ativação</label>
+      <input id="cod" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="9" required></div>
+    <div class="campo"><label for="cpf">CPF</label>
+      <input id="cpf" class="num" inputmode="numeric" maxlength="14" required></div>
+    <p class="erro" id="e-ativar" role="alert" hidden></p>
+    <button class="btn p grande" type="submit">Continuar</button>
+  </form>
+</main>
+
+<!-- PIN: criar, repetir e abrir -->
+<main class="tela" id="v-pin" hidden>
+  <h2 id="pin-titulo"></h2>
+  <p class="apoio" id="pin-apoio"></p>
+  <div class="pontos" id="pontos" role="status"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="erro" id="e-pin" role="alert" hidden></p>
+  <div class="fim">
+    <div class="teclado" id="teclado"></div>
+    <button class="link" type="button" id="reativar" hidden>Esqueci o PIN (ativar de novo)</button>
+  </div>
+</main>
+
+<!-- Marcar -->
+<main class="tela" id="v-marcar" hidden>
+  <div class="quem"><b id="nome"></b><small id="estab"></small></div>
+  <p class="aviso" id="aviso" role="status" hidden></p>
+  <div class="relogio">
+    <div class="data" id="data"></div>
+    <div class="h"><span id="hm"></span><span id="ss"></span></div>
+    <div class="fonte" id="fonte"></div>
+  </div>
+  <div class="hoje" id="hoje"></div>
+  <div class="mapa">
+    <div class="area" id="mapa"></div>
+    <div class="leg" id="local"></div>
+  </div>
+  <div class="fim">
+    <button class="marcar" type="button" id="marcar"></button>
+    <p class="sob" id="ultima"></p>
+  </div>
+</main>
+
+<!-- Comprovante -->
+<main class="tela" id="v-comp" hidden>
+  <h2 id="comp-titulo"></h2>
+  <p class="apoio" id="comp-apoio"></p>
+  <div class="canhoto" id="canhoto">
+    <div class="topo">
+      <div class="nsr">NSR<b id="comp-nsr"></b></div>
+      <div class="hora"><span id="comp-hora"></span><small id="comp-data"></small></div>
+    </div>
+    <dl id="comp-dados"></dl>
+    <div class="hash" id="comp-hash"></div>
+  </div>
+  <div class="fim"><button class="btn p grande" type="button" id="pronto">Pronto</button></div>
+</main>
+
+<!-- Minhas marcações -->
+<main class="tela" id="v-lista" hidden>
+  <div class="mes">
+    <button class="btn" type="button" id="ant" aria-label="Ciclo anterior"><svg class="i"><use href="#i-volta"/></svg></button>
+    <h2 id="ciclo"></h2>
+    <button class="btn prox" type="button" id="prox" aria-label="Próximo ciclo"><svg class="i"><use href="#i-volta"/></svg></button>
+  </div>
+  <div class="lista" id="lista"></div>
+  <div class="total"><span>Total no ciclo</span><b id="total"></b></div>
+</main>
+
+<nav class="nav" id="nav" hidden>
+  <button type="button" data-aba="marcar"><svg class="i"><use href="#i-relogio"/></svg>Marcar</button>
+  <button type="button" data-aba="lista"><svg class="i"><use href="#i-lista"/></svg>Minhas marcações</button>
+</nav>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "Ponto Artuga",
+  "short_name": "Ponto",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0f3f0",
+  "theme_color": "#2e7d4f",
+  "icons": [{ "src": "/img/icone.png", "sizes": "512x512", "type": "image/png" }]
+}

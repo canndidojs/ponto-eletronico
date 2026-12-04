@@ -1,0 +1,80 @@
+/* Celular do funcionário. Referência: wireframes/funcionario.html */
+body { font-size: 16px; display: flex; flex-direction: column; height: 100dvh; }
+.sprite { position: absolute; width: 0; height: 0; }
+.tela { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; width: 100%; max-width: 430px; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 20px 20px; }
+.tela > * { flex-shrink: 0; }
+h2 { font-size: 24px; font-weight: 600; letter-spacing: -.01em; margin: 20px 0 6px; }
+.apoio { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+.pilha { display: grid; gap: 16px; }
+.campo label { font-size: 14px; }
+.campo input { height: 52px; font-size: 18px; border-radius: 10px; padding: 0 14px; width: 100%; }
+#cod { font-family: var(--f-cod); letter-spacing: .12em; text-transform: uppercase; }
+.grande { width: 100%; height: 56px; border-radius: 14px; font-size: 17px; }
+.fim { margin-top: auto; padding-top: 14px; }
+.erro { color: var(--danger); font-size: 14px; margin: 0; text-align: center; }
+.link { display: block; margin: 14px auto 0; background: none; border: 0; min-height: 48px; color: var(--muted); text-decoration: underline; font-size: 14px; }
+
+.pontos { display: flex; justify-content: center; gap: 14px; margin: 8px 0 20px; }
+.pontos i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--campo-borda-forte); }
+.pontos i.on { background: var(--ink); border-color: var(--ink); }
+.teclado { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.teclado button { height: 64px; border-radius: 14px; border: 0; background: var(--card); box-shadow: var(--shadow), 0 0 0 1px var(--line2); font-family: var(--f-relogio); font-size: 26px; }
+.teclado button:active { transform: scale(.96); background: var(--hover); }
+
+.quem b { display: block; font-size: 15px; }
+.quem small { font-size: 13px; color: var(--muted); }
+.aviso { background: var(--acc-soft); border-radius: 12px; padding: 12px 14px; font-size: 14px; margin: 12px 0 0; }
+.relogio { text-align: center; margin: 24px 0 8px; }
+.relogio .data, .relogio .fonte { color: var(--muted); font-size: 14px; }
+.relogio .h { font-family: var(--f-relogio); font-variant-numeric: tabular-nums; font-size: 56px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+#ss { font-size: 32px; color: var(--muted); margin-left: 2px; }
+.fonte::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); margin-right: 6px; }
+.fonte.sem::before { background: var(--b-enviada); }
+.hoje { margin-top: 16px; background: var(--card); border-radius: 12px; box-shadow: var(--shadow), 0 0 0 1px var(--line); }
+.hoje div { display: flex; justify-content: space-between; padding: 11px 16px; font-size: 15px; }
+.hoje div + div { border-top: 1px solid var(--line2); }
+.hoje b { font-family: var(--f-relogio); font-variant-numeric: tabular-nums; }
+
+.mapa { margin-top: 12px; border-radius: 12px; overflow: hidden; background: var(--card); box-shadow: var(--shadow), 0 0 0 1px var(--line); }
+.mapa .area { position: relative; height: 132px; overflow: hidden; background: var(--line2); }
+.mapa img { position: absolute; width: 256px; height: 256px; max-width: none; }
+.mapa .alvo { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--card), 0 0 0 24px var(--anel); }
+.mapa .credito { position: absolute; right: 4px; bottom: 2px; font-size: 10px; background: var(--card); padding: 0 4px; border-radius: 4px; }
+.mapa .leg { padding: 9px 12px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.marcar { width: 100%; height: 72px; border-radius: 16px; border: 0; background: var(--accent); color: var(--accent-ink); font-size: 20px; font-weight: 600; }
+.marcar:active { transform: scale(.97); }
+.marcar:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--anel); }
+.marcar.saida { background: var(--ink); color: var(--card); }
+.marcar:disabled { opacity: .75; }
+.sob { text-align: center; font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
+
+#canhoto.entra { animation: entra 220ms var(--ease) both; }
+@keyframes entra { from { opacity: 0; transform: translateY(12px); } }
+.canhoto.pendente { border-radius: 12px; outline: 1.5px dashed var(--b-enviada); box-shadow: none; margin-top: 0; }
+.canhoto.pendente::before { display: none; }
+
+.mes { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mes h2 { margin: 8px 0; font-size: 20px; text-align: center; }
+.mes h2 small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.mes .btn { width: 48px; height: 48px; padding: 0; }
+.mes .prox svg { transform: scaleX(-1); }
+.lista { display: grid; gap: 8px; align-content: start; margin: 12px 0; }
+.dia { display: grid; grid-template-columns: 52px 1fr auto; gap: 4px 12px; align-items: center; background: var(--card); border-radius: 12px; box-shadow: 0 0 0 1px var(--line); padding: 12px 14px; }
+.dia .d { font-family: var(--f-relogio); font-size: 22px; font-weight: 600; line-height: 1; }
+.dia .d small { display: block; font-family: var(--f-base); font-size: 12px; color: var(--muted); }
+.dia .hs { font-family: var(--f-relogio); font-variant-numeric: tabular-nums; font-size: 17px; }
+.dia .nsrs { grid-column: 2 / 4; font-size: 12px; color: var(--muted); }
+.total { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); font-size: 14px; }
+.total b { font-family: var(--f-relogio); font-size: 22px; color: var(--ink); }
+
+.nav { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); background: var(--card); padding-bottom: env(safe-area-inset-bottom); }
+.nav button { display: grid; justify-items: center; gap: 3px; min-height: 56px; padding: 8px 0 6px; border: 0; background: none; font-size: 12.5px; color: var(--muted); }
+.nav button[aria-current] { color: var(--accent); font-weight: 600; }
+.nav svg.i { width: 22px; height: 22px; }
+
+@media (max-height: 700px) {
+  .relogio { margin: 8px 0 4px; }
+  .mapa .area { height: 80px; }
+  .marcar { height: 60px; }
+}
