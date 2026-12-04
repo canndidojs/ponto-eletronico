@@ -140,6 +140,7 @@
     </a>
     <nav class="menu" aria-label="Seções do painel">
       <a href="#hoje" data-v="hoje"><svg class="i"><use href="#i-hoje"/></svg>Hoje</a>
+      <a href="#espelho" data-v="espelho"><svg class="i"><use href="#i-copia"/></svg>Espelho</a>
       <div class="grupo">Cadastro</div>
       <a href="#funcionarios" data-v="funcionarios"><svg class="i"><use href="#i-pessoas"/></svg>Funcionários</a>
       <a href="#administradores" data-v="administradores"><svg class="i"><use href="#i-chave"/></svg>Administradores</a>
@@ -163,7 +164,32 @@
         <div class="barra" aria-hidden="true"><i id="hoje-barra"></i></div>
         <p class="apoio" id="hoje-apoio"></p>
       </div>
-      <p class="nota"><svg class="i"><use href="#i-escudo"/></svg>A tabela do dia e o espelho entram na próxima etapa.</p>
+      <div class="card twrap">
+        <table>
+          <thead><tr><th>Funcionário</th><th>Entrada</th><th>Saída</th><th>Situação</th><th class="r"><span class="sr">Ações</span></th></tr></thead>
+          <tbody id="lista-hoje"></tbody>
+        </table>
+        <p class="vazio-lista" id="hoje-vazio" hidden>Nenhum funcionário ativo.</p>
+      </div>
+      <p class="erro" id="e-hoje" role="alert" hidden></p>
+    </section>
+
+    <!-- ESPELHO -->
+    <section class="vista" id="v-espelho" hidden>
+      <div class="head">
+        <h1>Espelho de ponto</h1><span class="sp"></span>
+        <select class="sel" id="esp-func" aria-label="Funcionário"></select>
+        <select class="sel" id="esp-ciclo" aria-label="Ciclo"></select>
+        <button class="btn p" type="button" id="esp-incluir">Incluir marcação</button>
+      </div>
+      <div class="card twrap">
+        <table>
+          <thead><tr><th>Dia</th><th>Entrada</th><th>Saída</th><th class="r">Horas</th><th>Situação</th><th class="r"><span class="sr">Ações</span></th></tr></thead>
+          <tbody id="lista-espelho"></tbody>
+        </table>
+        <div class="pe-card"><span id="esp-resumo"></span><span class="sp"></span><span>Total do ciclo</span><b id="esp-total"></b></div>
+      </div>
+      <p class="erro" id="e-espelho" role="alert" hidden></p>
     </section>
 
     <!-- FUNCIONÁRIOS -->
@@ -232,6 +258,22 @@
 </div>
 
 <!-- Janelas -->
+<dialog class="jan" id="d-trat" aria-labelledby="d-trat-t">
+  <form id="f-trat" novalidate>
+    <header><h3 id="d-trat-t"></h3><p id="d-trat-p"></p></header>
+    <div class="corpo">
+      <div class="canhoto" id="trat-canhoto"><dl id="trat-dados"></dl><div class="hash" id="trat-hash"></div></div>
+      <div class="linha-quando" id="trat-quando">
+        <div class="campo"><label for="trat-dia">Dia</label><input id="trat-dia" type="date"></div>
+        <div class="campo"><label for="trat-hora">Hora</label><input id="trat-hora" type="time"></div>
+      </div>
+      <div class="campo"><label for="trat-motivo">Motivo</label><textarea id="trat-motivo" maxlength="300"></textarea></div>
+      <p class="erro" id="e-trat" role="alert" hidden></p>
+    </div>
+    <footer><span class="sp"></span><button class="btn" type="button" data-fechar>Fechar</button><button class="btn p" type="submit" id="trat-sim"></button></footer>
+  </form>
+</dialog>
+
 <dialog class="jan" id="d-novo" aria-labelledby="d-novo-t">
   <form id="f-novo" novalidate>
     <header><h3 id="d-novo-t">Novo funcionário</h3><p>O CPF não muda depois. O nome pode ser corrigido.</p></header>

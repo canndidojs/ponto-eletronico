@@ -2,6 +2,7 @@
 // Regra: nunca innerHTML com dado de fora; só textContent. Quem decide o acesso é o banco
 // (meu_acesso / admin_* exigem aal2); a tela só segue o que o banco responde.
 import { nomeDoAparelho } from '../js/regras.js';
+import { carregarHoje, carregarEspelho, ligarPonto } from './ponto.js';
 import {
   ErroApi, temSessao, entrar, sair, fatores, cadastrarAutenticador, confirmarCodigo, rpc, ler,
   sessaoDoLink, definirSenha, funcao,
@@ -10,7 +11,7 @@ import {
 const INATIVIDADE_MS = 30 * 60 * 1000;
 const FUSO = 'America/Sao_Paulo';
 const telas = ['carregando', 'v-login', 'v-senha', 'v-codigo', 'v-cadastro', 'v-painel'];
-const vistas = ['hoje', 'funcionarios', 'administradores'];
+const vistas = ['hoje', 'espelho', 'funcionarios', 'administradores'];
 const $ = id => document.getElementById(id);
 
 function mostrar(tela) {
@@ -34,7 +35,7 @@ async function ocupado(botao, fn) {
 }
 
 // Mensagens que o próprio banco escreve para o usuário (raise exception das funções admin_*).
-const CODIGOS_DO_BANCO = new Set(['22023', '23505', 'P0002']);
+const CODIGOS_DO_BANCO = new Set(['22023', '23505', 'P0002', 'P0004', 'P0005', 'P0006', 'P0007', 'P0008', 'P0009']);
 
 function mensagemDeErro(e, padrao) {
   if (!(e instanceof ErroApi)) return padrao;
@@ -190,6 +191,7 @@ function irPara(v) {
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
   if (v === 'hoje') carregarHoje();
+  if (v === 'espelho') carregarEspelho();
   if (v === 'funcionarios') carregarFuncionarios();
   if (v === 'administradores') carregarAdministradores();
 }
@@ -197,26 +199,6 @@ function irPara(v) {
 addEventListener('hashchange', () => {
   if (!$('v-painel').hidden) irPara(location.hash.slice(1));
 });
-
-// ---------- Hoje ----------
-
-async function carregarHoje() {
-  $('hoje-data').textContent = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
-  try {
-    const lista = (await rpc('admin_funcionarios')).filter(f => f.ativo);
-    const hoje = diaLocal(new Date());
-    const marcaram = lista.filter(f => f.ultima_marcacao && diaLocal(new Date(f.ultima_marcacao)) === hoje).length;
-    $('hoje-marcaram').textContent = String(marcaram);
-    $('hoje-de').textContent = `de ${lista.length} marcaram hoje`;
-    $('hoje-barra').style.width = lista.length ? `${Math.round((marcaram / lista.length) * 100)}%` : '0';
-    const semAparelho = lista.filter(f => !f.aparelho_desde).length;
-    $('hoje-apoio').textContent = semAparelho ? `${semAparelho} sem celular ativado` : 'Todos com celular ativado';
-  } catch (e) {
-    $('hoje-marcaram').textContent = '—';
-    $('hoje-de').textContent = '';
-    $('hoje-apoio').textContent = mensagemDeErro(e, 'Não foi possível carregar.');
-  }
-}
 
 // ---------- Funcionários ----------
 
@@ -718,6 +700,8 @@ function reiniciarInatividade() {
 }
 for (const ev of ['pointerdown', 'keydown', 'scroll']) addEventListener(ev, reiniciarInatividade, { passive: true });
 reiniciarInatividade();
+
+ligarPonto({ el, selo, avisar, mensagemDeErro, ocupado });
 
 // ---------- Início ----------
 

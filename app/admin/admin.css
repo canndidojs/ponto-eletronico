@@ -222,3 +222,24 @@ dialog.jan::backdrop { background: rgba(12, 18, 14, .42); }
 .ja-existe { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; background: var(--b-enviada-bg); color: var(--b-enviada); font-size: 13px; }
 .ja-existe p { margin: 0; flex: 1; text-wrap: pretty; }
 .ja-existe .btn { flex: none; }
+
+/* Hoje e Espelho */
+#v-hoje .hero { margin-bottom: 16px; }
+.sel { height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--campo-borda); background: var(--card); }
+.marc { border: 0; background: none; padding: 2px 6px; margin: 0 2px 0 -6px; border-radius: 6px; font-family: var(--f-relogio); font-size: 14.5px; }
+.marc:hover { background: var(--line2); }
+.marc sup { margin-left: 3px; font-family: var(--f-base); font-size: 10.5px; color: var(--muted); }
+.marc.inc { color: var(--b-fechada); }
+tr.domingo td { color: var(--apagado); }
+.pe-card { display: flex; gap: 10px; align-items: baseline; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.pe-card .sp { flex: 1; }
+.pe-card b { font-family: var(--f-relogio); font-size: 18px; color: var(--ink); }
+.jan textarea { width: 100%; }
+.linha-quando { display: flex; gap: 12px; }
+.linha-quando .campo { flex: 1; }
+a.nome-func { color: inherit; text-decoration: none; }
+#trat-canhoto dl { margin: 0; padding: 0; border: 0; }
+/* As abas rolam só na horizontal (sem isto aparecem setas de rolagem vertical). */
+.abas { overflow-y: hidden; }
+/* O texto só para leitor de tela (.sr) fica preso na tabela e não alarga a página. */
+.twrap { position: relative; }
